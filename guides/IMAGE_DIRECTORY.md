@@ -243,6 +243,8 @@ Files in the repo served at `/images/`.
 | /images/semi-pro-locker-side.png | Semi pro locker side | src/pages/product-semi-pro-locker.astro |
 | /images/semi-pro-locker-third.png | Semi pro locker alternate | src/pages/product-semi-pro-locker.astro |
 | /images/pro-locker-quick-ship.png | Pro locker quick ship | src/pages/shipping-options/quick-ship.astro |
+| /images/blog-2026/hero-maranatha-baseball-locker-room-01.jpg | Maranatha Christian Schools baseball locker room, light grey lockers with name plates and keypad lock boxes. Customer photo, written permission to use for marketing given by Nick Bertaux 2026-11-20. | src/content/blog/texas-high-school-sports-lockers.mdx |
+| /images/blog-2026/hero-maranatha-baseball-locker-room-02.jpg | Maranatha Christian Schools baseball locker room, wider view with whiteboard. Customer photo, written permission to use for marketing given by Nick Bertaux 2026-11-20. | src/content/blog/how-much-do-sports-lockers-cost-2027-pricing-guide.mdx |
 
 ---
 
