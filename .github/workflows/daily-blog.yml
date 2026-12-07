@@ -104,3 +104,53 @@ jobs:
             echo "" >> "$GITHUB_STEP_SUMMARY"
             echo "$DUE_TITLES" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      # The blog went quiet after 2026-11-30 because the queue simply ran out,
+      # and nothing said so: on a day with nothing scheduled this job does
+      # nothing and succeeds, which looks identical to a healthy quiet day.
+      #
+      # This step counts how many future-dated posts are left and makes the
+      # runway visible. It runs last and always, so it can never stop a deploy.
+      #   - 0 posts left  -> fail the job, so GitHub emails the repo owner.
+      #     An empty queue IS the outage; a daily failure is the only
+      #     notification channel available without tokens or secrets.
+      #   - under 4 left  -> warning annotation (4 = two weeks at twice a week).
+      - name: Check how much runway is left
+        if: always()
+        run: |
+          TODAY=$(date -u +%F)
+          left=0
+          next=""
+          for f in src/content/blog/*.mdx; do
+            [ -e "$f" ] || continue
+            fm=$(awk 'NR==1&&/^---$/{inf=1;next} inf&&/^---$/{exit} inf{print}' "$f")
+            draft=$(printf '%s\n' "$fm" | sed -n 's/^draft: *\(.*\)/\1/p' | head -1)
+            if [ "$draft" = "true" ]; then continue; fi
+            d=$(printf '%s\n' "$fm" | sed -n 's/^datePublished: *"\{0,1\}\([0-9-]*\)"\{0,1\}.*/\1/p' | head -1)
+            case "$d" in ''|*[!0-9-]*) continue ;; esac
+            if [ "$d" \> "$TODAY" ]; then
+              left=$((left+1))
+              if [ -z "$next" ] || [ "$d" \< "$next" ]; then next="$d"; fi
+            fi
+          done
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Queue: $left scheduled post(s) remaining" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$left" -gt 0 ]; then
+            echo "Next one publishes $next." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          if [ "$left" -eq 0 ]; then
+            echo "::error::Blog queue is EMPTY. Nothing is scheduled after $TODAY, so the blog has stopped publishing. Write and commit the next batch of posts."
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "**The blog has stopped.** Nothing is dated after $TODAY. Write the next batch and commit it." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          if [ "$left" -lt 4 ]; then
+            echo "::warning::Only $left scheduled post(s) left, under two weeks of runway. Write the next batch soon."
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "_Under two weeks of runway. Write the next batch soon._" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          echo "Runway: $left post(s) remaining, next on $next."
