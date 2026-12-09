@@ -877,6 +877,24 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
     apply()
   }))
   apply()
+
+  // --- Live counts from HQ (Monika, 9 Dec 2026: counts update on their own) --
+  // Each row asks HQ's stock feed how many are free right now. If the feed can't
+  // be reached, the number baked into the page stays.
+  fetch('https://playerstall-hq.vercel.app/api/stock/public')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((feed) => {
+      if (!feed || !Array.isArray(feed.lockers)) return
+      for (const r of rows) {
+        const model = String(r.dataset.style || '').replace(/^Model\s+/i, '')
+        const hit = feed.lockers.find((l) => l.model === model && String(l.colour) === r.dataset.color
+          && (!r.dataset.width || Number(l.width) === Number(r.dataset.width)))
+        const badge = r.querySelector('.ps-badge--in')
+        if (!hit || !badge) continue
+        badge.textContent = hit.available > 0 ? hit.available + ' in stock' : 'Sold out'
+      }
+    })
+    .catch(() => {})
 </script>
 
 <script define:vars={{ feed }}>
