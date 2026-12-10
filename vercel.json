@@ -149,22 +149,22 @@
     },
     {
       "source": "/new-room-planner",
-      "destination": "https://www.playerstall.com/room-planner",
+      "destination": "https://www.playerstall.com/design-your-locker",
       "permanent": true
     },
     {
       "source": "/new-room-planner/:path*",
-      "destination": "https://www.playerstall.com/room-planner",
+      "destination": "https://www.playerstall.com/design-your-locker",
       "permanent": true
     },
     {
       "source": "/room-planner-v2",
-      "destination": "https://www.playerstall.com/room-planner",
+      "destination": "https://www.playerstall.com/design-your-locker",
       "permanent": true
     },
     {
       "source": "/room-planner-v2/:path*",
-      "destination": "https://www.playerstall.com/room-planner",
+      "destination": "https://www.playerstall.com/design-your-locker",
       "permanent": true
     },
     {
@@ -232,6 +232,21 @@
       "source": "/phenolic-lockers-catalog.html",
       "destination": "/colors/all-color-options-pdf.html",
       "permanent": true
+    },
+    {
+      "source": "/room-planner",
+      "destination": "https://www.playerstall.com/design-your-locker",
+      "permanent": true
+    },
+    {
+      "source": "/room-planner/",
+      "destination": "https://www.playerstall.com/design-your-locker",
+      "permanent": true
+    },
+    {
+      "source": "/room-planner/:path*",
+      "destination": "https://www.playerstall.com/design-your-locker",
+      "permanent": true
     }
   ],
   "headers": [
@@ -241,24 +256,6 @@
         {
           "key": "Cache-Control",
           "value": "no-store, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/room-planner",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/room-planner/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }

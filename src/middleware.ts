@@ -12,7 +12,7 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
   const path = context.url.pathname;
 
   if (path.startsWith('/new-room-planner') || path.startsWith('/room-planner-v2')) {
-    return context.redirect('/room-planner', 301);
+    return context.redirect('/design-your-locker', 301);
   }
 
   if (isRoomPlannerPath(path)) {

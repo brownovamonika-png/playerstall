@@ -38,7 +38,6 @@ const staticPages = [
 	{ url: '/sport/baseball', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/sport/soccer', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/sport/lacrosse', priority: '0.7', changefreq: 'monthly' },
-	{ url: '/room-planner', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/spec-sheets', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/how-it-works', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/warranty', priority: '0.6', changefreq: 'yearly' },
