@@ -648,8 +648,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 		background: #0D0D0D;
 		padding: 12px 0;
 		border-bottom: none;
-		position: sticky;
-		top: 0;
+		position: relative; /* scrolls away, so it never covers the menu (Monika, 10 Dec 2026) */
 		z-index: 1001;
 	}
 
@@ -1253,7 +1252,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 
 	/* Laptop widths: step the nav down so nothing touches the logo
  (brand book Example 6, "give the logo room"). */
-	@media (max-width: 1200px) and (min-width: 769px) {
+	@media (max-width: 1300px) and (min-width: 1101px) {
 		.nav-links {
 			gap: 22px;
 		}
@@ -1267,21 +1266,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 		}
 	}
 
-	@media (max-width: 920px) and (min-width: 769px) {
-		.nav-links {
-			gap: 14px;
-		}
-		.nav-links a,
-		.nav-dropdown-trigger {
-			font-size: 13px;
-			letter-spacing: 0.05em;
-		}
-		.logo img {
-			width: 170px;
-		}
-	}
-
-	@media (min-width: 769px) {
+	@media (min-width: 1101px) {
 		.nav-menu-btn {
 			display: none;
 		}
@@ -1291,7 +1276,8 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 		}
 	}
 
-	@media (max-width: 768px) {
+	/* Phones, tablets and small windows: the menu button. The full menu does not fit under 1101px. */
+	@media (max-width: 1100px) {
 		.top-bar {
 			display: none;
 		}
@@ -1424,6 +1410,9 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 			font-weight: 600;
 		}
 
+	}
+
+	@media (max-width: 768px) {
 		.cta-button {
 			width: 100%;
 			text-align: center;
@@ -1812,7 +1801,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 		});
 
 		window.addEventListener('resize', () => {
-			if (window.innerWidth > 768 && isOpen()) {
+			if (window.innerWidth > 1100 && isOpen()) {
 				closeMenu();
 			}
 		});
