@@ -8,6 +8,7 @@ const staticPages = [
 	{ url: '', priority: '1.0', changefreq: 'weekly' }, // Homepage
 	{ url: '/products', priority: '0.9', changefreq: 'weekly' },
 	{ url: '/shop', priority: '0.9', changefreq: 'weekly' },
+	{ url: '/design-your-locker', priority: '0.9', changefreq: 'weekly' },
 	{ url: '/contact', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/about', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/our-process', priority: '0.7', changefreq: 'monthly' },

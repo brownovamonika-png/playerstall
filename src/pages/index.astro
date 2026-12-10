@@ -47,7 +47,7 @@ import { MODEL_S_HERO_IMAGE } from '../data/model-s-assets';
 				<h1 class="hero-slide-title">Premium Wood Lockers. Priced Right.</h1>
 				<div class="hero-slide-buttons">
 					<a href="/request-a-quote" class="btn btn-slide-primary">Start a Consultation</a>
-					<a href="/shop" class="btn btn-slide-secondary">View the Collection</a>
+					<a href="/design-your-locker" class="btn btn-slide-secondary">Design Your Locker</a>
 				</div>
 			</div>
 		</div>
@@ -102,6 +102,19 @@ import { MODEL_S_HERO_IMAGE } from '../data/model-s-assets';
 		<button class="slider-dot" aria-label="Slide 3"></button>
 		<button class="slider-dot" aria-label="Slide 4"></button>
 		<button class="slider-dot" aria-label="Slide 5"></button>
+	</div>
+</section>
+
+<!-- Design your locker: the 3D designer (built in Workspace/PlayerStall/Locker-Designer) -->
+<section class="dyl" aria-labelledby="dyl-title">
+	<div class="dyl-in">
+		<a class="dyl-pic" href="/design-your-locker" tabindex="-1" aria-hidden="true"><img src="/images/design-your-locker.jpg" alt="" width="1600" height="923" /></a>
+		<div class="dyl-copy">
+			<h2 class="dyl-title" id="dyl-title">Design your locker in 3D</h2>
+			<p>Pick your model, color and logo. Type in your room size and watch it fill with your lockers.</p>
+			<a class="dyl-btn" href="/design-your-locker">Design your locker</a>
+			<p class="dyl-small">Free. See the price per locker as you go. 30 locker minimum.</p>
+		</div>
 	</div>
 </section>
 
@@ -2810,6 +2823,17 @@ import { MODEL_S_HERO_IMAGE } from '../data/model-s-assets';
 /* ============================================
    OUR LOCKERS SECTION STYLES
    ============================================ */
+.dyl { background: #f7f7f7; }
+.dyl-in { max-width: 1440px; margin: 0 auto; padding: 72px 40px; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.dyl-pic { display: block; }
+.dyl-pic img { display: block; width: 100%; height: auto; }
+.dyl-title { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.06; text-transform: uppercase; color: #0d0d0d; margin: 0 0 20px; text-wrap: balance; }
+.dyl-copy p { font-family: 'Yantramanav', sans-serif; font-size: 19px; line-height: 1.55; color: #5f5f5f; margin: 0 0 30px; max-width: 24em; }
+.dyl-copy .dyl-small { font-size: 15px; color: #767676; margin: 18px 0 0; }
+.dyl-btn { display: inline-block; background: #fe5900; color: #fff; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 17px 30px; }
+.dyl-btn:hover, .dyl-btn:focus-visible { background: #e04d00; color: #fff; }
+@media (max-width: 860px) { .dyl-in { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 40px 20px 52px; } .dyl-copy p { font-size: 17px; margin-bottom: 24px; } }
+
 .home-shop-section {
 	position: relative;
 	padding: 120px 0;
