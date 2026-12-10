@@ -1844,3 +1844,8 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 		initMobileMenu();
 	}
 </script>
+<style is:global>
+	/* Lighter lettering: the menu in the body font, not heavy Oswald (Monika, 10 Dec 2026: "too much bold text") */
+	html:root header .nav-links.nav-links.nav-links a, html:root header .nav-dropdown-trigger.nav-dropdown-trigger { font-family: 'Yantramanav', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; }
+	html:root header .nav-links.nav-links.nav-links .nav-dropdown-menu a { font-family: 'Yantramanav', sans-serif; font-weight: 400; font-size: 14px; letter-spacing: 0.04em; }
+</style>

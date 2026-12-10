@@ -3739,3 +3739,19 @@ document.addEventListener('DOMContentLoaded', () => {
 	justify-content: center;
 }
 </style>
+<style is:global>
+	/* Lighter lettering on the homepage (Monika, 10 Dec 2026: "too much bold text"). Headings stay Oswald, smaller, with more air. Small labels, prices and buttons use the body font. */
+	html:root body .hero-slide-title.hero-slide-title { font-size: clamp(28px, 2.7vw, 40px); line-height: 1.2; letter-spacing: 0.01em; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45); }
+	html:root body :is(.home-shop-section-title, .ts-section-title, .trending-stats-title, .ts-features-title, .dyl-title) { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.25; letter-spacing: 0.01em; color: #2b2b2b; }
+	html:root body .ts-spotlight-name { font-size: clamp(22px, 1.8vw, 26px); }
+	html:root body :is(.btn-slide-primary, .btn-slide-secondary, .dyl-btn, .ts-btn, .ts-match-cta, .home-shop-details-btn-overlay, .trending-stat-label, .ts-features-tags *) { font-family: 'Yantramanav', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; }
+	html:root body .home-shop-product-title { font-size: 17px; letter-spacing: 0.02em; color: #2b2b2b; }
+	html:root body .home-shop-product-title .name-variant { font-family: 'Yantramanav', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0; text-transform: none; color: #767676; }
+	html:root body .home-shop-product-price { font-family: 'Yantramanav', sans-serif; font-weight: 400; font-size: 16px; color: #5f5f5f; }
+	html:root body :is(.home-quote-strip-bg-word, .home-quote-strip-quote-mark) { display: none; }
+	html:root body .home-quote-strip-quote-line { font-size: clamp(22px, 2vw, 28px); line-height: 1.45; letter-spacing: 0.01em; }
+	html:root body .home-quote-strip-name { font-size: 15px; }
+	html:root body .home-quote-strip-num { font-family: 'Yantramanav', sans-serif; font-weight: 400; }
+	html:root body .ts-fact-number { font-size: 34px; color: #fff; }
+	html:root body :is(.ts-tab-title, .ship-copy-item-title) { font-size: 17px; letter-spacing: 0.02em; color: #2b2b2b; }
+</style>
