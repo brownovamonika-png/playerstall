@@ -192,9 +192,9 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 									<span class="accessory-square"></span>
 									<span class="accessory-label">Lock box (+$80)</span>
 								</button>
-								<button type="button" class="accessory-box" data-price="50" title="Pull-out drawer">
+								<button type="button" class="accessory-box" data-price="100" title="Pull-out drawer">
 									<span class="accessory-square"></span>
-									<span class="accessory-label">Pull-out drawer (+$50)</span>
+									<span class="accessory-label">Pull-out drawer (+$100)</span>
 								</button>
 								<button type="button" class="accessory-box" data-price="75" title="Bottom cushion">
 									<span class="accessory-square"></span>
@@ -278,8 +278,8 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 
 						<h3 class="product-info-subheading">Options</h3>
 						<ul class="product-options-list">
-							<li>Metal vented front panel (+$60)</li>
-							<li>Pull-out drawer under the seat (+$50)</li>
+							<li>Metal vented front panel (+$60, or +$80 over 24" wide)</li>
+							<li>Pull-out drawer under the seat (+$100, or +$50 under 24" wide)</li>
 							<li>Vented front panel for increased airflow</li>
 							<li>Secure lock box integrated into the upper compartment</li>
 							<li>Bottom cushion or both cushions for added seating comfort</li>
@@ -1070,6 +1070,15 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 				const lbl = box.querySelector('.accessory-label');
 				if (lbl) lbl.textContent = 'Top & bottom cushions (+$' + pair + ')';
 			});
+			// Drawer $50 under 24", $100 at 24" and wider. Metal vented front $60 up to 24",
+			// $80 wider (Monika, 2026-12-10). Same as the 3D designer, /design-your-locker.
+			for (const [title, label, cost] of [['Pull-out drawer', 'Pull-out drawer', cushionW >= 24 ? 100 : 50], ['Metal vented front', 'Metal vented front', cushionW > 24 ? 80 : 60]]) {
+				document.querySelectorAll('.accessory-box[title="' + title + '"]').forEach((box) => {
+					box.setAttribute('data-price', String(cost));
+					const lbl = box.querySelector('.accessory-label');
+					if (lbl) lbl.textContent = label + ' (+$' + cost + ')';
+				});
+			}
 			let extras = 0;
 			document.querySelectorAll('.accessory-box.selected').forEach((box) => {
 				const extra = parseFloat(box.getAttribute('data-price') || '0') || 0;
