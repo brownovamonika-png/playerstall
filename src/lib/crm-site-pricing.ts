@@ -38,15 +38,15 @@ const P649: Readonly<Record<number, number>> = {
 	32: 749,
 };
 
-const L599: Readonly<Record<number, number>> = {
-	18: 599,
-	20: 599,
-	22: 599,
-	24: 599,
-	26: 629,
-	28: 629,
-	30: 649,
-	32: 649,
+const LPRICE: Readonly<Record<number, number>> = {
+	18: 649,
+	20: 649,
+	22: 649,
+	24: 649,
+	26: 699,
+	28: 699,
+	30: 749,
+	32: 749,
 };
 
 const SEMI: Readonly<Record<number, number>> = {
@@ -86,7 +86,7 @@ export const SITE_LOCKER_MODELS: readonly SiteCatalogModel[] = [
 	{ value: 'Model X', label: 'Model X — Premium', tier: 'premium', prices: P649 },
 	{ value: 'Model Z', label: 'Model Z — Premium', tier: 'premium', prices: P649 },
 	{ value: 'Model S', label: 'Model S — Premium', tier: 'premium', prices: P649 },
-	{ value: 'Model L', label: 'Model L — Premium', tier: 'premium', prices: L599 },
+	{ value: 'Model L', label: 'Model L — Premium', tier: 'premium', prices: LPRICE },
 	{ value: 'Semi Pro', label: 'Semi Pro — Essential', tier: 'essential', prices: SEMI },
 	{ value: 'Varsity', label: 'Varsity — Essential', tier: 'essential', prices: VARSITY },
 	{ value: 'Pro Locker', label: 'Pro Locker — Essential', tier: 'essential', prices: PRO_STADIUM },

@@ -145,8 +145,8 @@ const ENTRIES_RAW: LockerCatalogEntry[] = [
 			'Model L wood locker: premium melamine, 76" H x 23" D, widths 18"–32". Custom-built in 10–12 weeks. 5 year warranty.',
 		priceSort: 649,
 		listPriceUsd: 649,
-		aggregateLowUsd: 599,
-		aggregateHighUsd: 649,
+		aggregateLowUsd: 649,
+		aggregateHighUsd: 749,
 		uiInfo:
 			'Premium melamine, 23" depth. Reliable workhorse for team locker rooms. Custom-built to your specifications.',
 		dimensions: '24" W × 76" H × 19" D',
