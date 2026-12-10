@@ -1,6 +1,7 @@
 ---
 // PREMIUM, Model S only. 23" depth, melamine. Spec PDF: /pdf/model-s-locker-spec/ (do not use stadium-locker-spec).
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GetEstimate from '../components/GetEstimate.astro';
 import LockerAccessories from '../components/LockerAccessories.astro';
 import AccessoryModal from '../components/AccessoryModal.astro';
 import ProductSpecSheet from '../components/ProductSpecSheet.astro';
@@ -237,11 +238,7 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 					</div>
 
 
-					<div class="product-actions">
-						<label class="quantity-label" for="product-qty">Quantity:</label>
-						<input type="number" id="product-qty" class="product-qty-input" value="1" min="1" max="999" />
-						<button type="button" class="btn btn-primary product-add-cart">Add to Cart</button>
-					</div>
+					<GetEstimate product="Model S" look="model=s" />
 				</div>
 			</div>
 
@@ -1170,45 +1167,4 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 		});
 	}
 
-	// Add to cart
-	const addCartBtn = document.querySelector('.product-add-cart');
-	if (addCartBtn) {
-		function getCart() {
-			const cart = localStorage.getItem('playerstall_cart');
-			return cart ? JSON.parse(cart) : [];
-		}
-		function saveCart(cart) {
-			localStorage.setItem('playerstall_cart', JSON.stringify(cart));
-			const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-			window.dispatchEvent(new CustomEvent('cartUpdated', { detail: { count: totalItems } }));
-		}
-		addCartBtn.addEventListener('click', () => {
-			const priceEl = document.querySelector('.product-price');
-			const priceText = priceEl?.textContent?.replace(/[$,]/g, '') ?? '649';
-			const price = parseFloat(priceText) || 649;
-			const qtyEl = document.getElementById('product-qty');
-			const qty = Math.max(1, parseInt(qtyEl?.value ?? '1', 10) || 1);
-			const titleEl = document.querySelector('.product-title');
-			const name = titleEl?.textContent?.trim() ?? 'Model S Locker';
-			const widthSwatch = document.querySelector('.width-swatch.active');
-			const width = (widthSwatch?.getAttribute('title') ?? '18"').replace(/\s*inch width/, '').trim();
-			const deepSwatch = document.querySelector('.deep-swatch.active');
-			const deep = (deepSwatch?.getAttribute('title') ?? '23 inch deep').replace(/\s*inch deep/, '').trim();
-			const colorCode = document.getElementById('color-select')?.value ?? 'AD-HRW';
-			const id = 'model-s-locker-' + width + '-' + deep + '-' + colorCode;
-			const modelEl = document.querySelector('.product-model[data-model-letter]');
-			const model = (modelEl?.textContent ?? '').trim().replace(/^Model #\s*/i, '') || null;
-			const image = MODEL_S_HERO_IMAGE;
-			const cart = getCart();
-			const existing = cart.find((item) => item.id === id);
-			if (existing) {
-				existing.quantity += qty;
-				if (model) existing.model = model;
-			} else cart.push({ id, name, price, image, quantity: qty, model: model || undefined });
-			saveCart(cart);
-			const originalText = addCartBtn.textContent;
-			addCartBtn.textContent = 'Added to cart';
-			setTimeout(() => { addCartBtn.textContent = originalText; }, 1500);
-		});
-	}
 </script>

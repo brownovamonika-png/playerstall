@@ -1,4 +1,5 @@
 ---
+import GetEstimate from './GetEstimate.astro';
 /**
  * Shared accessory PDP-style modal: sliding images, dots, title/price/desc, and add-to-cart forms per accessory type.
  * Used by shop.astro and product (spec sheet) pages. Binds to .shop-accessory-trigger inside .shop-accessory-item.
@@ -79,13 +80,9 @@ import { CUSHION_CART_IMAGE } from '../data/shop-accessories';
 							</label>
 						</div>
 					</div>
-					<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-						<label for="acc-cushion-qty" class="acc-modal-cushion-label">Quantity</label>
-						<input type="number" id="acc-cushion-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-					</div>
 					<div class="acc-modal-cushion-add">
-						<button type="button" id="acc-cushion-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-					</div>
+<GetEstimate product="Cushions" look="cushion=black" small />
+</div>
 				</div>
 				<div id="acc-modal-hooks" class="acc-modal-color-sheet" hidden>
 					<div class="acc-modal-cushion-options">
@@ -95,13 +92,9 @@ import { CUSHION_CART_IMAGE } from '../data/shop-accessories';
 							<option value="silver">Silver</option>
 						</select>
 					</div>
-					<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-						<label for="acc-hooks-qty" class="acc-modal-cushion-label">Quantity</label>
-						<input type="number" id="acc-hooks-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-					</div>
 					<div class="acc-modal-cushion-add">
-						<button type="button" id="acc-hooks-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-					</div>
+<GetEstimate product="Hooks" look="hooks=black" small />
+</div>
 				</div>
 				<div id="acc-modal-skate-hooks" class="acc-modal-color-sheet" hidden>
 					<div class="acc-modal-cushion-options">
@@ -111,13 +104,9 @@ import { CUSHION_CART_IMAGE } from '../data/shop-accessories';
 							<option value="silver">Silver</option>
 						</select>
 					</div>
-					<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-						<label for="acc-skate-hooks-qty" class="acc-modal-cushion-label">Quantity</label>
-						<input type="number" id="acc-skate-hooks-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-					</div>
 					<div class="acc-modal-cushion-add">
-						<button type="button" id="acc-skate-hooks-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-					</div>
+<GetEstimate product="Skate hooks" look="h=79&top=open&skate=black" small />
+</div>
 				</div>
 				<div id="acc-modal-name-plate" class="acc-modal-color-sheet" hidden>
 					<div class="acc-modal-cushion-options">
@@ -127,22 +116,14 @@ import { CUSHION_CART_IMAGE } from '../data/shop-accessories';
 							<option value="silver">Silver</option>
 						</select>
 					</div>
-					<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-						<label for="acc-name-plate-qty" class="acc-modal-cushion-label">Quantity</label>
-						<input type="number" id="acc-name-plate-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-					</div>
 					<div class="acc-modal-cushion-add">
-						<button type="button" id="acc-name-plate-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-					</div>
+<GetEstimate product="Name plates" look="plate=black" small />
+</div>
 				</div>
 				<div id="acc-modal-lock-box" class="acc-modal-color-sheet" hidden>
-					<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-						<label for="acc-lock-box-qty" class="acc-modal-cushion-label">Quantity</label>
-						<input type="number" id="acc-lock-box-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-					</div>
 					<div class="acc-modal-cushion-add">
-						<button type="button" id="acc-lock-box-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-					</div>
+<GetEstimate product="Lock box" look="top=lock" small />
+</div>
 				</div>
 			</div>
 		</div>
@@ -212,43 +193,6 @@ import { CUSHION_CART_IMAGE } from '../data/shop-accessories';
 
 <script define:vars={{ CUSHION_CART_IMAGE }}>
 	document.addEventListener('DOMContentLoaded', function() {
-		function getCart() {
-			const cart = localStorage.getItem('playerstall_cart');
-			return cart ? JSON.parse(cart) : [];
-		}
-		function saveCart(cart) {
-			localStorage.setItem('playerstall_cart', JSON.stringify(cart));
-			updateCartCount();
-		}
-		function addToCart(product, quantity) {
-			const qty = Math.max(1, parseInt(quantity, 10) || 1);
-			const cart = getCart();
-			const existingItem = cart.find(function(item) { return item.id === product.id; });
-			if (existingItem) {
-				existingItem.quantity += qty;
-			} else {
-				cart.push({
-					id: product.id,
-					name: product.name,
-					price: product.price,
-					image: product.image,
-					quantity: qty
-				});
-			}
-			saveCart(cart);
-			return cart;
-		}
-		function updateCartCount() {
-			const cart = getCart();
-			const totalItems = cart.reduce(function(sum, item) { return sum + item.quantity; }, 0);
-			const cartCount = document.querySelector('.cart-count');
-			if (cartCount) cartCount.textContent = totalItems;
-			window.dispatchEvent(new CustomEvent('cartUpdated', { detail: { count: totalItems } }));
-		}
-		window.addToCart = addToCart;
-		window.updateCartCount = updateCartCount;
-		updateCartCount();
-
 		const accModal = document.getElementById('shop-accessory-modal');
 		const accModalImage = document.getElementById('acc-modal-image');
 		const accModalImage2 = document.getElementById('acc-modal-image-2');
@@ -353,47 +297,6 @@ import { CUSHION_CART_IMAGE } from '../data/shop-accessories';
 				const slide = parseInt(this.getAttribute('data-slide'), 10);
 				if (!isNaN(slide)) setAccModalSlide(slide);
 			});
-		});
-
-		const COAT_ROD_IMAGE = 'https://playerstall.b-cdn.net/images/lock-box.png';
-		const LOCK_BOX_IMAGE = '/images/lock-box.png';
-		function setupAddToCart(btnId, colorSelectId, qtyId, productFn, done) {
-			const btn = document.getElementById(btnId);
-			const colorSelect = colorSelectId ? document.getElementById(colorSelectId) : null;
-			const qtyEl = qtyId ? document.getElementById(qtyId) : null;
-			if (!btn) return;
-			btn.addEventListener('click', function() {
-				const product = productFn(colorSelect, qtyEl);
-				const qty = qtyEl ? (parseInt(qtyEl.value, 10) || 1) : 1;
-				addToCart(product, qty);
-				const orig = btn.textContent;
-				btn.textContent = 'Added!';
-				btn.classList.add('added');
-				setTimeout(function() { btn.textContent = orig; btn.classList.remove('added'); }, 1500);
-			});
-		}
-		setupAddToCart('acc-cushion-add-to-cart-btn', 'acc-cushion-color-select', 'acc-cushion-qty', function(sel, qty) {
-			const placementRadio = document.querySelector('input[name="acc-cushion-placement"]:checked');
-			const placement = placementRadio ? placementRadio.value : 'bottom';
-			const price = placement === 'both' ? 150 : (placement === 'model-b' || placement === 'corner') ? 125 : 75;
-			const colorLabel = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'White';
-			const placementLabel = placement === 'both' ? 'Top & bottom' : placement === 'model-b' ? 'Model B seat & back rest set' : placement === 'corner' ? 'Corner locker unit (five-sided)' : 'Bottom';
-			return { id: 'cushions-' + (sel ? sel.value : 'white') + '-' + placement, name: 'Cushions (' + colorLabel + ') – ' + placementLabel, price: price, image: CUSHION_CART_IMAGE };
-		});
-		setupAddToCart('acc-hooks-add-to-cart-btn', 'acc-hooks-color-select', 'acc-hooks-qty', function(sel) {
-			const colorLabel = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'Black';
-			return { id: 'hooks-' + (sel ? sel.value : 'black'), name: 'Hooks, set of 4 (' + colorLabel + ')', price: 12, image: COAT_ROD_IMAGE };
-		});
-		setupAddToCart('acc-skate-hooks-add-to-cart-btn', 'acc-skate-hooks-color-select', 'acc-skate-hooks-qty', function(sel) {
-			const colorLabel = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'Black';
-			return { id: 'skate-hooks-' + (sel ? sel.value : 'black'), name: 'Skate Hooks (' + colorLabel + ')', price: 25, image: COAT_ROD_IMAGE };
-		});
-		setupAddToCart('acc-name-plate-add-to-cart-btn', 'acc-name-plate-color-select', 'acc-name-plate-qty', function(sel) {
-			const colorLabel = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'Black';
-			return { id: 'name-plate-' + (sel ? sel.value : 'black'), name: 'Name Plate (' + colorLabel + ')', price: 10, image: COAT_ROD_IMAGE };
-		});
-		setupAddToCart('acc-lock-box-add-to-cart-btn', null, 'acc-lock-box-qty', function() {
-			return { id: 'lock-box', name: 'Lock Box with Digital Key Lock', price: 80, image: LOCK_BOX_IMAGE };
 		});
 
 		function closeAccModal() {

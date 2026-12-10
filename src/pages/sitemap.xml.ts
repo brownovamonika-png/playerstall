@@ -16,8 +16,6 @@ const staticPages = [
 	{ url: '/blog', priority: '0.8', changefreq: 'daily' },
 	{ url: '/hockey', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/sport', priority: '0.7', changefreq: 'monthly' },
-	{ url: '/cart', priority: '0.6', changefreq: 'weekly' },
-	{ url: '/checkout', priority: '0.6', changefreq: 'monthly' },
 	{ url: '/locations', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/request-a-quote', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/contact-us', priority: '0.7', changefreq: 'monthly' },

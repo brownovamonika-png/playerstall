@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GetEstimate from '../components/GetEstimate.astro';
 import { CUSHION_CART_IMAGE } from '../data/shop-accessories';
 import { MODEL_X_HERO_IMAGE } from '../data/model-x-assets';
 import { MODEL_S_HERO_IMAGE } from '../data/model-s-assets';
@@ -552,7 +553,7 @@ const shopLockersItemList = buildLockersItemList(
 					<div id="acc-modal-colors-pdf-above" class="acc-modal-colors-pdf-above" hidden>
 						<a href="/colors/cushion-colors-pdf.html" target="_blank" rel="noopener noreferrer" class="acc-modal-colors-pdf-link">Colors available (PDF)</a>
 					</div>
-					<!-- Cushion: color, placement (bottom / both), Add to cart (below the line) -->
+					<!-- Cushion: color, placement (bottom / both) -->
 					<div id="acc-modal-color-sheet" class="acc-modal-color-sheet" hidden>
 						<div class="acc-modal-cushion-options">
 							<label for="acc-cushion-color-select" class="acc-modal-cushion-label">Color</label>
@@ -588,15 +589,11 @@ const shopLockersItemList = buildLockersItemList(
 								</label>
 							</div>
 						</div>
-						<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-							<label for="acc-cushion-qty" class="acc-modal-cushion-label">Quantity</label>
-							<input type="number" id="acc-cushion-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-						</div>
 						<div class="acc-modal-cushion-add">
-							<button type="button" id="acc-cushion-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-						</div>
+<GetEstimate product="Cushions" look="cushion=black" small />
+</div>
 					</div>
-					<!-- Hooks: color (Black / Silver), Quantity, Add to cart -->
+					<!-- Hooks: color (Black / Silver), Quantity -->
 					<div id="acc-modal-hooks" class="acc-modal-color-sheet" hidden>
 						<div class="acc-modal-cushion-options">
 							<label for="acc-hooks-color-select" class="acc-modal-cushion-label">Color</label>
@@ -605,15 +602,11 @@ const shopLockersItemList = buildLockersItemList(
 								<option value="silver">Silver</option>
 							</select>
 						</div>
-						<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-							<label for="acc-hooks-qty" class="acc-modal-cushion-label">Quantity</label>
-							<input type="number" id="acc-hooks-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-						</div>
 						<div class="acc-modal-cushion-add">
-							<button type="button" id="acc-hooks-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-						</div>
+<GetEstimate product="Hooks" look="hooks=black" small />
+</div>
 					</div>
-					<!-- Skate Hooks: color (Black / Silver), Quantity, Add to cart -->
+					<!-- Skate Hooks: color (Black / Silver), Quantity -->
 					<div id="acc-modal-skate-hooks" class="acc-modal-color-sheet" hidden>
 						<div class="acc-modal-cushion-options">
 							<label for="acc-skate-hooks-color-select" class="acc-modal-cushion-label">Color</label>
@@ -622,15 +615,11 @@ const shopLockersItemList = buildLockersItemList(
 								<option value="silver">Silver</option>
 							</select>
 						</div>
-						<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-							<label for="acc-skate-hooks-qty" class="acc-modal-cushion-label">Quantity</label>
-							<input type="number" id="acc-skate-hooks-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-						</div>
 						<div class="acc-modal-cushion-add">
-							<button type="button" id="acc-skate-hooks-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-						</div>
+<GetEstimate product="Skate hooks" look="h=79&top=open&skate=black" small />
+</div>
 					</div>
-					<!-- Name Plate: color (Black / Silver), Add to cart -->
+					<!-- Name Plate: color (Black / Silver) -->
 					<div id="acc-modal-name-plate" class="acc-modal-color-sheet" hidden>
 						<div class="acc-modal-cushion-options">
 							<label for="acc-name-plate-color-select" class="acc-modal-cushion-label">Color</label>
@@ -639,23 +628,15 @@ const shopLockersItemList = buildLockersItemList(
 								<option value="silver">Silver</option>
 							</select>
 						</div>
-						<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-							<label for="acc-name-plate-qty" class="acc-modal-cushion-label">Quantity</label>
-							<input type="number" id="acc-name-plate-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-						</div>
 						<div class="acc-modal-cushion-add">
-							<button type="button" id="acc-name-plate-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-						</div>
+<GetEstimate product="Name plates" look="plate=black" small />
+</div>
 					</div>
-					<!-- Lock Box: Add to cart only -->
+					<!-- Lock Box -->
 					<div id="acc-modal-lock-box" class="acc-modal-color-sheet" hidden>
-						<div class="acc-modal-cushion-options acc-modal-cushion-qty">
-							<label for="acc-lock-box-qty" class="acc-modal-cushion-label">Quantity</label>
-							<input type="number" id="acc-lock-box-qty" class="acc-modal-qty-input" min="1" value="1" aria-label="Quantity" />
-						</div>
 						<div class="acc-modal-cushion-add">
-							<button type="button" id="acc-lock-box-add-to-cart-btn" class="acc-modal-add-to-cart-btn">Add to cart</button>
-						</div>
+<GetEstimate product="Lock box" look="top=lock" small />
+</div>
 					</div>
 				</div>
 			</div>
@@ -1988,51 +1969,6 @@ const shopLockersItemList = buildLockersItemList(
 			});
 		}
 
-		// Cart utility functions
-		function getCart() {
-			const cart = localStorage.getItem('playerstall_cart');
-			return cart ? JSON.parse(cart) : [];
-		}
-
-		function saveCart(cart) {
-			localStorage.setItem('playerstall_cart', JSON.stringify(cart));
-			updateCartCount();
-		}
-
-		function addToCart(product, quantity) {
-			const qty = Math.max(1, parseInt(quantity, 10) || 1);
-			const cart = getCart();
-			const existingItem = cart.find(item => item.id === product.id);
-			
-			if (existingItem) {
-				existingItem.quantity += qty;
-			} else {
-				cart.push({
-					id: product.id,
-					name: product.name,
-					price: product.price,
-					image: product.image,
-					quantity: qty
-				});
-			}
-			
-			saveCart(cart);
-			return cart;
-		}
-
-		function updateCartCount() {
-			const cart = getCart();
-			const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-			const cartCount = document.querySelector('.cart-count');
-			if (cartCount) {
-				cartCount.textContent = totalItems;
-			}
-			// Dispatch event for other pages
-			window.dispatchEvent(new CustomEvent('cartUpdated', { detail: { count: totalItems } }));
-		}
-
-		// Initialize cart count
-		updateCartCount();
 
 		// Accessory PDP-style modal – open on image/card click, same look as locker product page
 		const accModal = document.getElementById('shop-accessory-modal');
@@ -2235,40 +2171,11 @@ const shopLockersItemList = buildLockersItemList(
 
 		// Cushion Add to cart: color + placement (bottom $75 / both $150)
 		const accCushionColorSelect = document.getElementById('acc-cushion-color-select');
-		const accCushionAddToCartBtn = document.getElementById('acc-cushion-add-to-cart-btn');
-		const accCushionQty = document.getElementById('acc-cushion-qty');
-		if (accCushionAddToCartBtn && accCushionColorSelect) {
-			accCushionAddToCartBtn.addEventListener('click', function() {
-				const colorValue = accCushionColorSelect.value;
-				const colorLabel = accCushionColorSelect.options[accCushionColorSelect.selectedIndex].text;
-				const placementRadio = document.querySelector('input[name="acc-cushion-placement"]:checked');
-				const placement = placementRadio ? placementRadio.value : 'bottom';
-				const price = placement === 'both' ? 150 : (placement === 'model-b' || placement === 'corner') ? 125 : 75;
-				const placementLabel = placement === 'both' ? 'Top & bottom' : placement === 'model-b' ? 'Model B seat & back rest set' : placement === 'corner' ? 'Corner locker unit (five-sided)' : 'Bottom';
-				const product = {
-					id: 'cushions-' + colorValue + '-' + placement,
-					name: 'Cushions (' + colorLabel + ') – ' + placementLabel,
-					price: price,
-					image: CUSHION_CART_IMAGE
-				};
-				const qty = accCushionQty ? parseInt(accCushionQty.value, 10) || 1 : 1;
-				addToCart(product, qty);
-				const originalText = accCushionAddToCartBtn.textContent;
-				accCushionAddToCartBtn.textContent = 'Added!';
-				accCushionAddToCartBtn.classList.add('added');
-				setTimeout(function() {
-					accCushionAddToCartBtn.textContent = originalText;
-					accCushionAddToCartBtn.classList.remove('added');
-				}, 1500);
-			});
-		}
 
 		// Hooks Add to cart: color Black or Silver, $20
 		const accHooksColorSelect = document.getElementById('acc-hooks-color-select');
-		const accHooksAddToCartBtn = document.getElementById('acc-hooks-add-to-cart-btn');
 		const HOOKS_PRICE = 15;
 		const HOOKS_IMAGE = '/images/hook-black.png';
-		const accHooksQty = document.getElementById('acc-hooks-qty');
 		// Hooks: when Black/Silver dropdown changes, slide to the matching image
 		if (accHooksColorSelect) {
 			accHooksColorSelect.addEventListener('change', function() {
@@ -2278,55 +2185,10 @@ const shopLockersItemList = buildLockersItemList(
 				}
 			});
 		}
-		if (accHooksAddToCartBtn && accHooksColorSelect) {
-			accHooksAddToCartBtn.addEventListener('click', function() {
-				const colorValue = accHooksColorSelect.value;
-				const colorLabel = accHooksColorSelect.options[accHooksColorSelect.selectedIndex].text;
-				const product = {
-					id: 'hooks-' + colorValue,
-					name: 'Hooks (' + colorLabel + ')',
-					price: HOOKS_PRICE,
-					image: HOOKS_IMAGE
-				};
-				const qty = accHooksQty ? parseInt(accHooksQty.value, 10) || 1 : 1;
-				addToCart(product, qty);
-				const originalText = accHooksAddToCartBtn.textContent;
-				accHooksAddToCartBtn.textContent = 'Added!';
-				accHooksAddToCartBtn.classList.add('added');
-				setTimeout(function() {
-					accHooksAddToCartBtn.textContent = originalText;
-					accHooksAddToCartBtn.classList.remove('added');
-				}, 1500);
-			});
-		}
 
 		// Skate Hooks Add to cart: color Black or Silver, $25
 		const accSkateHooksColorSelect = document.getElementById('acc-skate-hooks-color-select');
-		const accSkateHooksAddToCartBtn = document.getElementById('acc-skate-hooks-add-to-cart-btn');
 		const SKATE_HOOKS_PRICE = 25;
-		const accSkateHooksQty = document.getElementById('acc-skate-hooks-qty');
-		if (accSkateHooksAddToCartBtn && accSkateHooksColorSelect) {
-			accSkateHooksAddToCartBtn.addEventListener('click', function() {
-				const colorValue = accSkateHooksColorSelect.value;
-				const colorLabel = accSkateHooksColorSelect.options[accSkateHooksColorSelect.selectedIndex].text;
-				const skateHooksImage = colorValue === 'silver' ? '/images/skate-hook-silver.png' : '/images/skate-hook-black.png';
-				const product = {
-					id: 'skate-hooks-' + colorValue,
-					name: 'Skate Hooks (' + colorLabel + ')',
-					price: SKATE_HOOKS_PRICE,
-					image: skateHooksImage
-				};
-				const qty = accSkateHooksQty ? parseInt(accSkateHooksQty.value, 10) || 1 : 1;
-				addToCart(product, qty);
-				const originalText = accSkateHooksAddToCartBtn.textContent;
-				accSkateHooksAddToCartBtn.textContent = 'Added!';
-				accSkateHooksAddToCartBtn.classList.add('added');
-				setTimeout(function() {
-					accSkateHooksAddToCartBtn.textContent = originalText;
-					accSkateHooksAddToCartBtn.classList.remove('added');
-				}, 1500);
-			});
-		}
 		// Skate Hooks: when Black/Silver dropdown changes, slide to the matching image
 		if (accSkateHooksColorSelect) {
 			accSkateHooksColorSelect.addEventListener('change', function() {
@@ -2339,10 +2201,8 @@ const shopLockersItemList = buildLockersItemList(
 
 		// Name Plate Add to cart: color Black or Silver, $10
 		const accNamePlateColorSelect = document.getElementById('acc-name-plate-color-select');
-		const accNamePlateAddToCartBtn = document.getElementById('acc-name-plate-add-to-cart-btn');
 		const NAME_PLATE_PRICE = 10;
 		const NAME_PLATE_IMAGE = '/images/name-plate-black.png';
-		const accNamePlateQty = document.getElementById('acc-name-plate-qty');
 		// Name Plate: when Black/Silver dropdown changes, slide to the matching image
 		if (accNamePlateColorSelect) {
 			accNamePlateColorSelect.addEventListener('change', function() {
@@ -2352,52 +2212,10 @@ const shopLockersItemList = buildLockersItemList(
 				}
 			});
 		}
-		if (accNamePlateAddToCartBtn && accNamePlateColorSelect) {
-			accNamePlateAddToCartBtn.addEventListener('click', function() {
-				const colorValue = accNamePlateColorSelect.value;
-				const colorLabel = accNamePlateColorSelect.options[accNamePlateColorSelect.selectedIndex].text;
-				const product = {
-					id: 'name-plate-' + colorValue,
-					name: 'Name Plate (' + colorLabel + ')',
-					price: NAME_PLATE_PRICE,
-					image: NAME_PLATE_IMAGE
-				};
-				const qty = accNamePlateQty ? parseInt(accNamePlateQty.value, 10) || 1 : 1;
-				addToCart(product, qty);
-				const originalText = accNamePlateAddToCartBtn.textContent;
-				accNamePlateAddToCartBtn.textContent = 'Added!';
-				accNamePlateAddToCartBtn.classList.add('added');
-				setTimeout(function() {
-					accNamePlateAddToCartBtn.textContent = originalText;
-					accNamePlateAddToCartBtn.classList.remove('added');
-				}, 1500);
-			});
-		}
 
 		// Lock Box Add to cart: $80
-		const accLockBoxAddToCartBtn = document.getElementById('acc-lock-box-add-to-cart-btn');
 		const LOCK_BOX_PRICE = 80;
 		const LOCK_BOX_IMAGE = '/images/lock-box.png';
-		const accLockBoxQty = document.getElementById('acc-lock-box-qty');
-		if (accLockBoxAddToCartBtn) {
-			accLockBoxAddToCartBtn.addEventListener('click', function() {
-				const product = {
-					id: 'lock-box',
-					name: 'Lock Box with Digital Key Lock',
-					price: LOCK_BOX_PRICE,
-					image: LOCK_BOX_IMAGE
-				};
-				const qty = accLockBoxQty ? parseInt(accLockBoxQty.value, 10) || 1 : 1;
-				addToCart(product, qty);
-				const originalText = accLockBoxAddToCartBtn.textContent;
-				accLockBoxAddToCartBtn.textContent = 'Added!';
-				accLockBoxAddToCartBtn.classList.add('added');
-				setTimeout(function() {
-					accLockBoxAddToCartBtn.textContent = originalText;
-					accLockBoxAddToCartBtn.classList.remove('added');
-				}, 1500);
-			});
-		}
 
 		function closeAccModal() {
 			accModal.hidden = true;

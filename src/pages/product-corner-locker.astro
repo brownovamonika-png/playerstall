@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GetEstimate from '../components/GetEstimate.astro';
 import LockerAccessories from '../components/LockerAccessories.astro';
 import AccessoryModal from '../components/AccessoryModal.astro';
 import ProductSpecSheet from '../components/ProductSpecSheet.astro';
@@ -182,11 +183,7 @@ const cornerSpecs = [
  <p class="option-note">One standard size, fits a 90° room corner. Pair with your lockers for a complete locker room. <a href="/shop">View lockers</a>.</p>
 					</div>
 
-					<div class="product-actions">
-						<label class="quantity-label" for="product-qty">Quantity:</label>
-						<input type="number" id="product-qty" class="product-qty-input" value="1" min="1" max="999" />
-						<button type="button" class="btn btn-primary product-add-cart" id="bench-add-cart">Add to Cart</button>
-					</div>
+					<GetEstimate product="Corner locker" look="room=1&cu=unit" label="See it in 3D" />
 				</div>
 			</div>
 
@@ -912,46 +909,5 @@ const cornerSpecs = [
 
 		updatePrice();
 
-		// Add to cart (same pattern as bench)
-		var addCartBtn = document.getElementById('bench-add-cart');
-		if (!addCartBtn) return;
-
-		function getCart() {
-			var cart = localStorage.getItem('playerstall_cart');
-			return cart ? JSON.parse(cart) : [];
-		}
-		function saveCart(cart) {
-			localStorage.setItem('playerstall_cart', JSON.stringify(cart));
-			window.dispatchEvent(new CustomEvent('cartUpdated', { detail: { count: cart.reduce(function(s, i) { return s + i.quantity; }, 0) } }));
-		}
-
-		addCartBtn.addEventListener('click', function() {
-			var lenBtn = document.querySelector('.width-swatch.active');
-			var cush = lenBtn ? (lenBtn.getAttribute('data-width') || '') : '';
-			var colorCode = colorDropdown ? (colorDropdown.value || 'HRW') : 'HRW';
-			var colorLabel = 'High Reflective White';
-			if (colorDropdown) {
-				var selectedOpt = colorDropdown.options[colorDropdown.selectedIndex];
-				if (selectedOpt) colorLabel = (selectedOpt.textContent || '').trim() || colorLabel;
-			}
-			var colorSlug = slugifyColorLabel(colorLabel);
-			var qtyEl = document.getElementById('product-qty') as HTMLInputElement | null;
-			var qty = parseInt((qtyEl && qtyEl.value) ? qtyEl.value : '1', 10) || 1;
-
-			var id = 'corner-locker-' + (cush ? 'cushion-' : '') + colorSlug;
-			var name = 'Corner Locker Unit' + (cush ? ' with cushion' : '') + ' (' + colorLabel + ')';
-			var price = getActivePrice();
-			var image = '/images/premium/corner-locker-walnut-01.jpg';
-
-			var cart = getCart();
-			var existing = cart.find(function(item) { return item.id === id; });
-			if (existing) existing.quantity += qty;
-			else cart.push({ id: id, name: name, price: price, image: image, quantity: qty });
-			saveCart(cart);
-
-			var originalText = addCartBtn.textContent;
-			addCartBtn.textContent = 'Added to cart';
-			setTimeout(function() { addCartBtn.textContent = originalText; }, 1500);
-		});
 	});
 </script>

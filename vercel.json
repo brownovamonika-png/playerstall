@@ -3,6 +3,16 @@
   "framework": "astro",
   "redirects": [
     {
+      "source": "/cart",
+      "destination": "/design-your-locker",
+      "permanent": false
+    },
+    {
+      "source": "/checkout",
+      "destination": "/design-your-locker",
+      "permanent": false
+    },
+    {
       "source": "/email-template-preview.html",
       "destination": "https://www.playerstall.com/",
       "permanent": false
