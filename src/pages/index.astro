@@ -115,17 +115,15 @@ import { MODEL_S_HERO_IMAGE } from '../data/model-s-assets';
 			<p class="dyl-small">30 locker minimum</p>
 		</div>
 		<div class="dyl-rooms" id="dyl-rooms">
-			<a class="dyl-room is-on" href="/design-your-locker#room=1&rl=296&rw=268&color=black&model=z&seat=drawer&rest=yes&hooks=silver&plate=silver&logo=b"><img src="/images/room-in-3d-1.webp" width="1600" height="800" alt="A locker room with black lockers" loading="lazy" /></a>
-			<a class="dyl-room" href="/design-your-locker#room=1&rl=296&rw=268&color=lightgrey&model=x&top=elock&front=slot&logo=none" tabindex="-1" aria-hidden="true"><img src="/images/room-in-3d-2.webp" width="1600" height="800" alt="A locker room with grey lockers" loading="lazy" /></a>
-			<a class="dyl-room" href="/design-your-locker#room=1&rl=296&rw=268&color=birch&model=l&top=two&cushion=blue&bn=3&bl=72" tabindex="-1" aria-hidden="true"><img src="/images/room-in-3d-3.webp" width="1600" height="800" alt="A locker room with UV coated birch lockers" loading="lazy" /></a>
-			<a class="dyl-room" href="/design-your-locker#room=1&rl=296&rw=268&color=walnut&top=open&skate=silver&holder=yes&logo=none&bn=2&bl=84" tabindex="-1" aria-hidden="true"><img src="/images/room-in-3d-4.webp" width="1600" height="800" alt="A locker room with dark brown lockers" loading="lazy" /></a>
-			<a class="dyl-room" href="/design-your-locker#room=1&rl=296&rw=268&color=blue&model=b&hooks=silver&plate=silver&logo=b" tabindex="-1" aria-hidden="true"><img src="/images/room-in-3d-5.webp" width="1600" height="800" alt="A locker room with blue lockers" loading="lazy" /></a>
-			<div class="dyl-dots"><button type="button" aria-label="Room 1" class="is-on"></button><button type="button" aria-label="Room 2"></button><button type="button" aria-label="Room 3"></button><button type="button" aria-label="Room 4"></button><button type="button" aria-label="Room 5"></button></div>
+			<a class="dyl-room is-on" href="/design-your-locker#room=1&rl=296&rw=268&n=30&color=walnut&model=x&h=79&top=open&front=metal&logo=a&holder=yes"><img src="/images/locker-room-1.webp" width="1600" height="800" alt="A locker room with dark brown lockers" loading="lazy" /></a>
+			<a class="dyl-room" href="/design-your-locker#room=1&rl=296&rw=268&n=30&color=lightgrey&model=x&top=elock&front=slot&logo=none&cushion=blue&hooks=silver&plate=silver&lock=silver" tabindex="-1" aria-hidden="true"><img src="/images/locker-room-2.webp" width="1600" height="800" alt="A locker room with light grey lockers" loading="lazy" /></a>
+			<a class="dyl-room" href="/design-your-locker#room=1&rl=296&rw=268&n=30&color=blue&model=b&top=two&front=metal&logo=none" tabindex="-1" aria-hidden="true"><img src="/images/locker-room-3.webp" width="1600" height="800" alt="A locker room with slate blue lockers" loading="lazy" /></a>
+			<div class="dyl-dots"><button type="button" aria-label="Room 1" class="is-on"></button><button type="button" aria-label="Room 2"></button><button type="button" aria-label="Room 3"></button></div>
 		</div>
 	</div>
 </section>
 <script is:inline>
-	// Five rooms that change by themselves. They stop while someone points at them, and for people who turn motion off.
+	// Three rooms (Monika's picks, 10 Dec 2026) that change by themselves. They stop while someone points at them, and for people who turn motion off.
 	(function () {
 		var box = document.getElementById('dyl-rooms'), rooms = box.querySelectorAll('.dyl-room'), dots = box.querySelectorAll('.dyl-dots button'), at = 0, over = false;
 		function go(n) { at = n; rooms.forEach(function (r, i) { var on = i === n; r.classList.toggle('is-on', on); r.tabIndex = on ? 0 : -1; if (on) r.removeAttribute('aria-hidden'); else r.setAttribute('aria-hidden', 'true'); r.querySelector('img').loading = 'eager'; dots[i].classList.toggle('is-on', on); }); }
