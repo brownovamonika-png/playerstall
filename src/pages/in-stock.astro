@@ -136,6 +136,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       <p class="ps-sum">$769 with the lock box</p>
       <div class="ps-rlinks">
         <a class="ps-btn" href="/product-model-s">Details</a>
+        <a class="ps-btn ps-btn--spec" href="/spec-sheets/in-stock/PlayerStall-Model-S-Black-24in-No-Lock-Box-Specification-Sheet.pdf" target="_blank" rel="noopener">Spec sheet</a>
       </div>
     </div>
   </div>
@@ -221,6 +222,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       <p class="ps-sum">$769 with the lock box</p>
       <div class="ps-rlinks">
         <a class="ps-btn" href="/product-model-s">Details</a>
+        <a class="ps-btn ps-btn--spec" href="/spec-sheets/in-stock/PlayerStall-Model-S-Dark-Brown-24in-No-Lock-Box-Specification-Sheet.pdf" target="_blank" rel="noopener">Spec sheet</a>
       </div>
     </div>
   </div>
@@ -298,6 +300,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       <p class="ps-sum">$819 with the lock box</p>
       <div class="ps-rlinks">
         <a class="ps-btn" href="/product-model-s">Details</a>
+        <a class="ps-btn ps-btn--spec" href="/spec-sheets/in-stock/PlayerStall-Model-S-Dark-Brown-28in-No-Lock-Box-Specification-Sheet.pdf" target="_blank" rel="noopener">Spec sheet</a>
       </div>
     </div>
   </div>
@@ -383,6 +386,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       <p class="ps-sum">$819 with the lock box</p>
       <div class="ps-rlinks">
         <a class="ps-btn" href="/product-model-s">Details</a>
+        <a class="ps-btn ps-btn--spec" href="/spec-sheets/in-stock/PlayerStall-Model-S-UV-Coated-Wood-28in-No-Lock-Box-Specification-Sheet.pdf" target="_blank" rel="noopener">Spec sheet</a>
       </div>
     </div>
   </div>
@@ -468,6 +472,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       <p class="ps-sum">$869 with the lock box</p>
       <div class="ps-rlinks">
         <a class="ps-btn" href="/product-model-s">Details</a>
+        <a class="ps-btn ps-btn--spec" href="/spec-sheets/in-stock/PlayerStall-Model-S-Black-30in-No-Lock-Box-Specification-Sheet.pdf" target="_blank" rel="noopener">Spec sheet</a>
       </div>
     </div>
   </div>
@@ -553,6 +558,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       <p class="ps-sum">$869 with the lock box</p>
       <div class="ps-rlinks">
         <a class="ps-btn" href="/product-model-s">Details</a>
+        <a class="ps-btn ps-btn--spec" href="/spec-sheets/in-stock/PlayerStall-Model-S-Dark-Brown-30in-No-Lock-Box-Specification-Sheet.pdf" target="_blank" rel="noopener">Spec sheet</a>
       </div>
     </div>
   </div>
@@ -630,6 +636,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       <p class="ps-sum">$869 with the lock box</p>
       <div class="ps-rlinks">
         <a class="ps-btn" href="/product-model-s">Details</a>
+        <a class="ps-btn ps-btn--spec" href="/spec-sheets/in-stock/PlayerStall-Model-S-Dark-Brown-32in-No-Lock-Box-Specification-Sheet.pdf" target="_blank" rel="noopener">Spec sheet</a>
       </div>
     </div>
   </div>
@@ -715,6 +722,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       <p class="ps-sum">$869 with the lock box</p>
       <div class="ps-rlinks">
         <a class="ps-btn" href="/product-model-s">Details</a>
+        <a class="ps-btn ps-btn--spec" href="/spec-sheets/in-stock/PlayerStall-Model-S-UV-Coated-Wood-32in-No-Lock-Box-Specification-Sheet.pdf" target="_blank" rel="noopener">Spec sheet</a>
       </div>
     </div>
   </div>
@@ -799,6 +807,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       <p class="ps-sum">$699, lock box and vented front included</p>
       <div class="ps-rlinks">
         <a class="ps-btn" href="/product-legendary-locker">Details</a>
+        <a class="ps-btn ps-btn--spec" href="/spec-sheets/in-stock/PlayerStall-Model-X-Light-Gray-24in-With-Lock-Box-Specification-Sheet.pdf" target="_blank" rel="noopener">Spec sheet</a>
       </div>
     </div>
   </div></div>
@@ -913,6 +922,19 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       }
     }).catch(() => {});
   }
+</script>
+<script is:inline>
+  // Lock box ticked: that row's Spec sheet button opens the lock box version.
+  document.querySelectorAll('.ps-row').forEach(function (row) {
+    var box = row.querySelector('input[type="checkbox"][name^="lock-"]'), a = row.querySelector('.ps-btn--spec');
+    if (!box || !a) return;
+    function set() {
+      a.href = a.href.replace(/-(No|With)-Lock-Box-/, box.checked ? '-With-Lock-Box-' : '-No-Lock-Box-');
+      a.textContent = box.checked ? 'Spec sheet with lock box' : 'Spec sheet';
+    }
+    box.addEventListener('change', set);
+    set();
+  });
 </script>
 <style is:global>
 
@@ -1040,6 +1062,9 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
             padding:9px 16px; text-decoration:none; display:inline-block; }
   .ps-rlinks a.ps-btn:hover, .ps-rlinks a.ps-btn:visited, .ps-rlinks a.ps-btn:focus { color:#fff; }
   .ps-rlinks a.ps-btn:hover { background:#333; }
+  .ps-rlinks { flex-wrap:wrap; }
+  .ps-rlinks a.ps-btn.ps-btn--spec, .ps-rlinks a.ps-btn.ps-btn--spec:visited, .ps-rlinks a.ps-btn.ps-btn--spec:focus { background:#fff; color:#333; border:1px solid #ccc; }
+  .ps-rlinks a.ps-btn.ps-btn--spec:hover { background:#f4f4f4; color:#111; }
   .ps-link { font-size:12px; color:var(--ink); } .ps-link--off { color:var(--muted); }
   .ps-empty { color:var(--muted); font-style:italic; padding:20px 0 40px; }
   footer { border-top:1px solid var(--line); margin-top:60px; padding:26px 0 60px; font-size:12px; color:var(--muted); }
