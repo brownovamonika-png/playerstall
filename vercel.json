@@ -3,13 +3,43 @@
   "framework": "astro",
   "redirects": [
     {
+      "source": "/email-template-preview.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/professional_email_template.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/guides/professional-email-template",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/guides/professional-email-template/",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/locker-budget-planner",
+      "destination": "https://www.playerstall.com/design-your-locker",
+      "permanent": false
+    },
+    {
+      "source": "/locker-budget-planner/",
+      "destination": "https://www.playerstall.com/design-your-locker",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "https://www.playerstall.com/",
       "permanent": true
     },
     {
       "source": "/locker-budget-planner.html",
-      "destination": "https://www.playerstall.com/locker-budget-planner",
+      "destination": "https://www.playerstall.com/design-your-locker",
       "permanent": true
     },
     {

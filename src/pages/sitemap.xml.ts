@@ -22,7 +22,6 @@ const staticPages = [
 	{ url: '/request-a-quote', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/contact-us', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/accessories', priority: '0.7', changefreq: 'monthly' },
-	{ url: '/locker-budget-planner', priority: '0.6', changefreq: 'monthly' },
 	// Product pages
 	{ url: '/product-stadium-locker', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/product-elite-locker', priority: '0.8', changefreq: 'monthly' },
