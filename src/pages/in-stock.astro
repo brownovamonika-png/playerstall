@@ -936,6 +936,32 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
     set();
   });
 </script>
+<script is:inline>
+  // "See it in your room": opens the 3D designer with this locker and what is ticked (Monika, 10 Dec 2026).
+  // Hand-added: keep this block if the page is ever rebuilt.
+  (function () {
+    var C = { 'Black': 'black', 'Dark Brown': 'walnut', 'UV coated wood': 'birch', 'Light Gray': 'lightgrey' };
+    document.querySelectorAll('.ps-row').forEach(function (row) {
+      var d = row.dataset, color = C[d.color], box = row.querySelector('.ps-rlinks'), m = (d.style || '').slice(-1).toLowerCase();
+      if (!color || !box) return;
+      var a = document.createElement('a'); a.className = 'ps-btn ps-btn--room'; a.textContent = 'See it in your room'; a.href = '/design-your-locker';
+      function set() {
+        var on = function (q) { var i = row.querySelector(q); return !!(i && i.checked); }, acc = function (n) { return on('input[data-acc="' + n + '"]'); };
+        var b = row.querySelector('.ps-badge--in'), n = parseInt(b && b.textContent, 10);
+        var shut = m === 'x' || color === 'black', lock = m === 'x' || on('input[name^="lock-"]');
+        a.style.display = isNaN(n) ? 'none' : '';
+        a.href = '/design-your-locker#' + new URLSearchParams({ stock: 1, room: 1, walls: 'bl', model: m, color: color, w: d.width, top: lock ? (shut ? 'elock' : 'lock') : shut ? 'ecubby' : 'scubby', cushion: acc('seat cushion') ? 'black' : 'none', hooks: acc('set of 4 hooks') ? 'black' : 'none', plate: acc('name plate') ? 'black' : 'none', logo: acc('custom logo') ? 'a' : 'none', n: Math.min(n || 20, 20) });
+      }
+      row.addEventListener('change', set); a.addEventListener('pointerdown', set); a.addEventListener('focus', set);
+      new MutationObserver(set).observe(row.querySelector('.ps-badge') || row, { childList: true, characterData: true, subtree: true });
+      set(); box.prepend(a);
+    });
+  })();
+</script>
+<style is:global>
+  .ps-rlinks a.ps-btn.ps-btn--room, .ps-rlinks a.ps-btn.ps-btn--room:visited, .ps-rlinks a.ps-btn.ps-btn--room:focus { background:#fe5900; color:#fff; }
+  .ps-rlinks a.ps-btn.ps-btn--room:hover { background:#0d0d0d; }
+</style>
 <style is:global>
 
   /* The real PlayerStall brand fonts, served from this folder - never a CDN,
