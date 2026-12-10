@@ -5,6 +5,7 @@ import LockerAccessories from '../components/LockerAccessories.astro';
 import AccessoryModal from '../components/AccessoryModal.astro';
 import ProductSpecSheet from '../components/ProductSpecSheet.astro';
 import ProductGalleryControls from '../components/ProductGalleryControls.astro';
+import DesignIn3D from '../components/DesignIn3D.astro';
 import { SHOP_ACCESSORIES_MODAL } from '../data/shop-accessories';
 import { getLockerCatalogBySlugPath } from '../data/lockers-catalog';
 import { buildLockerProductGraphNode } from '../utils/locker-jsonld';
@@ -111,6 +112,7 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 							<img src="/images/premium/option-metal-vented-front.jpg" alt="Metal vented front panel option on the bench" />
 						</button>
 					</div>
+					<DesignIn3D pic="s" look="" />
 				</div>
 
 				<!-- Right: Details -->
