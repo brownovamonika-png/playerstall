@@ -257,6 +257,36 @@
       "source": "/room-planner/:path*",
       "destination": "https://www.playerstall.com/design-your-locker",
       "permanent": true
+    },
+    {
+      "source": "/pdf/elite-locker-spec/",
+      "destination": "/spec-sheets/Model-Z-Specification-Sheet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/model-l-locker-spec/",
+      "destination": "/spec-sheets/Model-L-Specification-Sheet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/model-s-locker-spec/",
+      "destination": "/spec-sheets/Model-S-Specification-Sheet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/model-x-locker-spec/",
+      "destination": "/spec-sheets/Model-X-Specification-Sheet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/stadium-locker-spec/",
+      "destination": "/spec-sheets/Stadium-Specification-Sheet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/essential-locker-spec/",
+      "destination": "https://www.playerstall.com/products",
+      "permanent": true
     }
   ],
   "headers": [

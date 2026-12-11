@@ -56,7 +56,7 @@ const mail = 'mailto:team@playerstall.com?subject=' + encodeURIComponent('Estima
 			const color = document.querySelector<HTMLSelectElement>('#color-select');
 			return {
 				width: inPage ? (page!.querySelector('.width-swatch.active')?.textContent || '').trim() : '',
-				color: inPage && color ? (colorPicked ? (color.options[color.selectedIndex]?.textContent || '') : (page!.textContent!.match(/displayed in ((?:light|dark) gr[ae]y|[a-z ]*birch|[a-z]+)/i)?.[1] || '').replace(/gray/i, 'grey').replace(/^(natural )?birch( finish)?$/i, 'uv coated birch').replace(/^dark brown$/i, 'walnut')).trim() : '',
+				color: inPage && color ? (colorPicked ? (color.options[color.selectedIndex]?.textContent || '') : ((document.querySelector('.product-gallery-caption')?.textContent || '').match(/displayed in ((?:light|dark) gr[ae]y|[a-z ]*birch|[a-z]+)/i)?.[1] || '').replace(/gray/i, 'grey').replace(/^(natural )?birch( finish)?$/i, 'uv coated birch').replace(/^dark brown$/i, 'walnut')).trim() : '',
 				extras: inPage ? [...page!.querySelectorAll('.accessory-box.selected .accessory-label')].map((e) => (e.textContent || '').replace(/\s*\(.*$/, '').trim()) : [],
 			};
 		};
