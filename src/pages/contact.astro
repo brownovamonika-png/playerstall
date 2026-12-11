@@ -117,6 +117,11 @@ const thankYouUrl = `${Astro.url.origin}/thank-you`;
 	</section>
 </BaseLayout>
 
+<script>
+	import { alsoToTeam } from '../lib/toTeam';
+	alsoToTeam(document.querySelector<HTMLFormElement>('.contact-form')!, 'contact');
+</script>
+
 <style>
 	:global(body) {
 		font-family: 'Yantramanav', 'Roboto', Arial, sans-serif;

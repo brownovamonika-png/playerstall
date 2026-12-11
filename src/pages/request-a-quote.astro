@@ -202,6 +202,7 @@ const thankYouUrl = `${Astro.url.origin}/thank-you`;
 </style>
 
 <script>
+	import { alsoToTeam } from '../lib/toTeam';
 	const form = document.querySelector<HTMLFormElement>('#gq-form')!, file = document.querySelector<HTMLInputElement>('#gq-file')!, btn = form.querySelector<HTMLButtonElement>('button')!, msg = form.querySelector('.gq-msg')!;
 	file.addEventListener('change', () => file.setCustomValidity((file.files?.[0]?.size || 0) > 10 * 1024 * 1024 ? 'This file is over 10 MB. Please email it to team@playerstall.com and we will add it for you.' : ''));
 	form.addEventListener('submit', () => {
@@ -214,5 +215,6 @@ const thankYouUrl = `${Astro.url.origin}/thank-you`;
 		if (c) put('country', c); else form.querySelector('input[name="country"]')?.remove();
 		btn.disabled = true; msg.textContent = 'Sending it our way...';
 	});
+	alsoToTeam(form, 'quote');
 	addEventListener('pageshow', () => { btn.disabled = false; msg.textContent = ''; });
 </script>
