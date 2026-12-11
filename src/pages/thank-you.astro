@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
 	title="Thank You. We Received Your Message | PlayerStall"
-	description="Thanks for reaching out to PlayerStall. Our team will review your request and follow up within 2–3 business days. Custom wood sports lockers, over 35 years experience."
+	description="Thanks for reaching out to PlayerStall. We will email you within one business day. Custom wood sports lockers, over 35 years experience."
 >
 	<section class="ty-hero">
 		<div class="ty-hero-bg">
@@ -19,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		<div class="ty-hero-inner">
 			<div class="ty-breadcrumbs">
 				<a href="/">Home</a>
-				<span>Consultation received</span>
+				<span>Request received</span>
 			</div>
 			<div class="ty-hero-focus">
 				<h1 class="ty-headline">Thank you</h1>
@@ -34,7 +34,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				<p class="ty-panel-eyebrow">Next steps</p>
 				<h2 class="ty-section-label">What happens next</h2>
 				<p class="ty-copy ty-copy-tight">
-					We’re grateful you took the time to reach out. A member of our team will read your details and get back to you within <strong>two to three business days</strong>, often sooner.
+					We’re so happy you got in touch! We will email you within <strong>one business day</strong>.
 				</p>
 			</div>
 		</div>
@@ -47,33 +47,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				<h2 class="ty-journey-section-title" id="ty-journey-title">You are here</h2>
 			</header>
 			<ol class="ty-journey-grid">
-				<li class="ty-journey-box ty-journey-done">
-					<span class="ty-journey-num">1</span>
-					<span class="ty-journey-label">Explore</span>
-				</li>
 				<li class="ty-journey-box ty-journey-active" aria-current="step">
+					<span class="ty-journey-num">1</span>
+					<span class="ty-journey-label">We got your request</span>
+					<span class="ty-journey-text">We will email you within one business day.</span>
+				</li>
+				<li class="ty-journey-box">
 					<span class="ty-journey-num">2</span>
-					<span class="ty-journey-label">Consultation</span>
+					<span class="ty-journey-label">Your estimate</span>
+					<span class="ty-journey-text">Your price, your shipping and a picture of your locker with the measurements.</span>
 				</li>
 				<li class="ty-journey-box">
 					<span class="ty-journey-num">3</span>
-					<span class="ty-journey-label">Design &amp; quote</span>
+					<span class="ty-journey-label">You approve</span>
+					<span class="ty-journey-text">Check the measurements and colors. For custom lockers, a 50% deposit starts your order.</span>
 				</li>
 				<li class="ty-journey-box">
 					<span class="ty-journey-num">4</span>
-					<span class="ty-journey-label">Approval</span>
+					<span class="ty-journey-label">We build</span>
+					<span class="ty-journey-text">Custom lockers take 10 to 12 weeks. In stock lockers ship first.</span>
 				</li>
 				<li class="ty-journey-box">
 					<span class="ty-journey-num">5</span>
-					<span class="ty-journey-label">Production</span>
-				</li>
-				<li class="ty-journey-box">
-					<span class="ty-journey-num">6</span>
-					<span class="ty-journey-label">Shipping</span>
-				</li>
-				<li class="ty-journey-box">
-					<span class="ty-journey-num">7</span>
-					<span class="ty-journey-label">Installation</span>
+					<span class="ty-journey-label">We ship</span>
+					<span class="ty-journey-text">We send you the assembly instructions, and your team too.</span>
 				</li>
 			</ol>
 			<p class="ty-journey-note">
@@ -335,7 +332,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 	.ty-journey-grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
 		list-style: none;
 		margin: 0 auto 26px;
@@ -417,6 +414,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		color: #0D0D0D;
 	}
 
+	.ty-journey-text {
+		font-family: 'Yantramanav', sans-serif;
+		font-size: 14px;
+		line-height: 1.5;
+		color: #5c5c5c;
+		margin-top: 6px;
+	}
+
 	.ty-journey-note {
 		text-align: center;
 		font-family: 'Yantramanav', sans-serif;
@@ -442,7 +447,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 	@media (min-width: 640px) {
 		.ty-journey-grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			max-width: 680px;
 			gap: 12px;
 		}
@@ -450,15 +455,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 	@media (min-width: 1024px) {
 		.ty-journey-grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			max-width: 760px;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			max-width: 1040px;
 		}
 	}
 
 	@media (min-width: 1200px) {
 		.ty-journey-grid {
-			grid-template-columns: repeat(7, minmax(0, 1fr));
-			max-width: 900px;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			max-width: 1100px;
 			gap: 11px;
 		}
 
@@ -467,7 +472,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		}
 
 		.ty-journey-label {
-			font-size: 10px;
+			font-size: 13px;
 			max-width: none;
 		}
 	}
