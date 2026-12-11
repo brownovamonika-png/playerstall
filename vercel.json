@@ -317,6 +317,61 @@
       "source": "/pdf/essential-locker-spec/",
       "destination": "https://www.playerstall.com/products",
       "permanent": true
+    },
+    {
+      "source": "/base-construction-instructions.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/locker-dimensions-drawing.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/elite-locker-spec-pdf.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/model-x-locker-spec-pdf.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/stadium-locker-spec-pdf.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/pdf-preview-demo.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/playerstall-brand-board.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/preview-basketball-images.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/view-snapshot.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/PlayerStall-Team-Lockers-Product-Snapshot.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
+    },
+    {
+      "source": "/playerstall-color-palette.html",
+      "destination": "https://www.playerstall.com/",
+      "permanent": false
     }
   ],
   "headers": [
@@ -326,6 +381,27 @@
         {
           "key": "Cache-Control",
           "value": "no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
         }
       ]
     }
