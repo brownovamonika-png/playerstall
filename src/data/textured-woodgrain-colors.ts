@@ -1,5 +1,5 @@
 /**
- * Wood tone finishes (Walnut, Maple melamine; UV coated birch) — shop PDP dropdowns, room planner JSON, spec PDF copy.
+ * Wood tone finishes (Walnut, Rift Oak melamine; UV coated birch) — shop PDP dropdowns, room planner JSON, spec PDF copy.
  * Image files: public/images/locker-colors/{fileSlug}.jpg
  */
 export type TexturedWoodgrainOption = {
@@ -12,7 +12,7 @@ export type TexturedWoodgrainOption = {
 
 export const TEXTURED_WOODGRAIN_OPTIONS: readonly TexturedWoodgrainOption[] = [
 	{ code: 'TW-WALNUT', label: 'Walnut', fileSlug: 'walnut-grain', fallbackHex: '#7c4f3a' },
-	{ code: 'TW-MAPLE', label: 'Maple', fileSlug: 'maple-grain', fallbackHex: '#8a5a36' },
+	{ code: 'TW-MAPLE', label: 'Rift Oak', fileSlug: 'maple-grain', fallbackHex: '#b0834f' },
 	{ code: 'UV-BIRCH', label: 'UV Coated Birch', fileSlug: 'uv-birch', fallbackHex: '#ca9f71' },
 ] as const;
 

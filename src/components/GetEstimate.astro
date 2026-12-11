@@ -65,7 +65,7 @@ const mail = 'mailto:team@playerstall.com?subject=' + encodeURIComponent('Estima
 			const [path, hash = ''] = href.split('#'), q = new URLSearchParams(hash), ess = ['sp', 'va', 'st'].includes(q.get('model') || '');
 			if (!q.has('model')) return href;
 			const w = parseInt(p.width, 10); if ([20, 22, 24, 26, 28, 30, 32].includes(w) || (ess && w === 18)) q.set('w', String(w));
-			const c = ({ walnut: 'walnut', maple: 'maple', 'uv coated birch': 'birch', white: 'white', cream: 'cream', 'light grey': 'lightgrey', blue: 'blue', red: 'red', 'dark grey': 'darkgrey', black: 'black' } as Record<string, string>)[p.color.toLowerCase()];
+			const c = ({ walnut: 'walnut', 'rift oak': 'maple', 'uv coated birch': 'birch', white: 'white', cream: 'cream', 'light grey': 'lightgrey', blue: 'blue', red: 'red', 'dark grey': 'darkgrey', black: 'black' } as Record<string, string>)[p.color.toLowerCase()];
 			if (c && !ess) q.set('color', c);
 			const has = (r: RegExp) => p.extras.some((x) => r.test(x));
 			if (has(/cushion/i)) q.set('cushion', 'black');
