@@ -3,6 +3,36 @@
   "framework": "astro",
   "redirects": [
     {
+      "source": "/contact-us",
+      "destination": "https://www.playerstall.com/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "https://www.playerstall.com/contact",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "https://www.playerstall.com/our-process",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "https://www.playerstall.com/our-process",
+      "permanent": true
+    },
+    {
+      "source": "/mudroom-lockers",
+      "destination": "https://www.playerstall.com/products",
+      "permanent": true
+    },
+    {
+      "source": "/mudroom-lockers/",
+      "destination": "https://www.playerstall.com/products",
+      "permanent": true
+    },
+    {
       "source": "/cart",
       "destination": "/design-your-locker",
       "permanent": false

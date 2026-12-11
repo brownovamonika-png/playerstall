@@ -10,7 +10,6 @@ const staticPages = [
 	{ url: '/shop', priority: '0.9', changefreq: 'weekly' },
 	{ url: '/design-your-locker', priority: '0.9', changefreq: 'weekly' },
 	{ url: '/contact', priority: '0.8', changefreq: 'monthly' },
-	{ url: '/about', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/our-process', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/gallery', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/blog', priority: '0.8', changefreq: 'daily' },
@@ -18,7 +17,6 @@ const staticPages = [
 	{ url: '/sport', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/locations', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/request-a-quote', priority: '0.8', changefreq: 'monthly' },
-	{ url: '/contact-us', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/accessories', priority: '0.7', changefreq: 'monthly' },
 	// Product pages
 	{ url: '/product-stadium-locker', priority: '0.8', changefreq: 'monthly' },
