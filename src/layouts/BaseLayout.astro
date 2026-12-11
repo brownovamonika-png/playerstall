@@ -267,7 +267,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 						<li class="nav-dropdown">
 							<span class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" id="contact-trigger">CONTACT</span>
 							<ul class="nav-dropdown-menu" role="menu" aria-labelledby="contact-trigger">
-								<li role="none"><a href="/request-a-quote" role="menuitem">Request a Quote</a></li>
+								<li role="none"><a href="/request-a-quote" role="menuitem">Get a Quote</a></li>
 								<li role="none"><a href="/contact" role="menuitem">Contact Us</a></li>
 							</ul>
 						</li>
@@ -303,7 +303,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 							<li class="nav-menu-dropdown">
 								<button type="button" class="nav-menu-dropdown-trigger" aria-expanded="false" aria-controls="nav-menu-contact" id="mobile-contact-trigger">CONTACT</button>
 								<ul id="nav-menu-contact" class="nav-menu-dropdown-list" role="menu" aria-labelledby="mobile-contact-trigger">
-									<li><a href="/request-a-quote">Request a Quote</a></li>
+									<li><a href="/request-a-quote">Get a Quote</a></li>
 									<li><a href="/contact">Contact Us</a></li>
 								</ul>
 							</li>
@@ -922,6 +922,12 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 		transform: translateY(-4px);
 		transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
 		z-index: 100;
+	}
+
+	/* the last menu opens to the left, or the page slides sideways */
+	.nav-links-right .nav-dropdown-menu {
+		left: auto;
+		right: 0;
 	}
 
 	.nav-dropdown:hover .nav-dropdown-menu,
