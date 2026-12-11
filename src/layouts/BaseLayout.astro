@@ -766,7 +766,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 		background: #ffffff;
 		color: #0d0d0d;
 		box-shadow: none;
-		position: sticky;
+		position: relative;
 		top: 0;
 	}
 
@@ -1443,7 +1443,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 		background: #ffffff !important;
 		color: #0d0d0d !important;
 		box-shadow: none !important;
-		position: sticky;
+		position: relative;
 		top: 0;
 	}
 	:global(body:has(.planner-hero)) header .navbar {
@@ -1599,8 +1599,8 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 </style>
 
 <script>
-	// The menu is white so it can sit over a dark hero image, and turns dark
-	// once you scroll past it. Only three hero classes were listed here, so on
+	// The menu is white so it can sit over a dark hero image, and stays
+	// at the top of the page. Only three hero classes were listed here, so on
 	// every other page the switch never fired and the menu stayed white on a
 	// white page - invisible. Now: any hero section counts, and a page with no
 	// hero at all gets the dark menu straight away.
@@ -1627,20 +1627,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playersta
 			return;
 		}
 
-		const heroForScroll = heroEl;
-		function handleScroll() {
-			const scrollY = window.scrollY;
-			const heroHeight = heroForScroll.offsetHeight;
-
-			if (scrollY > heroHeight - 100) {
-				headerEl.classList.add('scrolled');
-			} else {
-				headerEl.classList.remove('scrolled');
-			}
-		}
-
-		window.addEventListener('scroll', handleScroll, { passive: true });
-		handleScroll(); // Initial check
+		// Over a photo the menu stays at the top of the page. It does not follow down as a white bar (Monika, 10 Dec 2026).
 	}
 
 	// Cart utility - update cart count on page load
