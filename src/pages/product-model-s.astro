@@ -1,5 +1,5 @@
 ---
-// PREMIUM, Model S only. 23" depth, melamine. Spec PDF: /pdf/model-s-locker-spec/ (do not use stadium-locker-spec).
+// PREMIUM, Model S only. 23" depth, melamine. Spec PDF: /spec-sheets/Model-S-Specification-Sheet.pdf (do not use stadium-locker-spec).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GetEstimate from '../components/GetEstimate.astro';
 import LockerAccessories from '../components/LockerAccessories.astro';
@@ -113,7 +113,7 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 							<img src="/images/premium/option-metal-vented-front.jpg" alt="Metal vented front panel option on the bench" />
 						</button>
 					</div>
-					<DesignIn3D look="" />
+					<DesignIn3D look="model=s" />
 				</div>
 
 				<!-- Right: Details -->
@@ -251,8 +251,8 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 						<ProductSpecSheet productName="Model S Locker" specs={modelSSpecs} />
 						<h3 class="product-info-subheading">Downloads</h3>
 						<ul class="product-downloads-list">
+							<li><a href="/spec-sheets/Model-S-Specification-Sheet.pdf" target="_blank" rel="noopener noreferrer">Specification sheet PDF</a></li>
 							<li><a href="/pdf/installation-instructions/" target="_blank" rel="noopener noreferrer">Shipping and Assembly Instruction PDF</a></li>
-							<li><a href="/pdf/model-s-locker-spec/" target="_blank" rel="noopener noreferrer">Spec sheet (PDF)</a></li>
 							<li><a href="/colors/all-color-options-pdf.html" target="_blank" rel="noopener noreferrer">Color Option PDF</a></li>
 							<li><a href="/colors/cushion-colors-pdf.html" target="_blank" rel="noopener noreferrer">Cushion Colors PDF</a></li>
 						</ul>

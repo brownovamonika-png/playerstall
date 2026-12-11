@@ -41,6 +41,13 @@ export default defineConfig({
     '/pro.html': '/products',
     '/product-pro-locker': '/products',
     '/pdf/pro-locker-spec': '/products',
+    // old spec sheets: now the ones from HQ (Monika, 10 Dec 2026)
+    '/pdf/elite-locker-spec': '/spec-sheets/Model-Z-Specification-Sheet.pdf',
+    '/pdf/model-l-locker-spec': '/spec-sheets/Model-L-Specification-Sheet.pdf',
+    '/pdf/model-s-locker-spec': '/spec-sheets/Model-S-Specification-Sheet.pdf',
+    '/pdf/model-x-locker-spec': '/spec-sheets/Model-X-Specification-Sheet.pdf',
+    '/pdf/stadium-locker-spec': '/spec-sheets/Stadium-Specification-Sheet.pdf',
+    '/pdf/essential-locker-spec': '/products',
     '/stadium.html': '/product-stadium-locker',
     '/varsity.html': '/product-varsity-locker',
     '/quote.html': '/request-a-quote',

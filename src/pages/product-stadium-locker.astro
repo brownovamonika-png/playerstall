@@ -1,5 +1,5 @@
 ---
-// ESSENTIAL, Stadium Locker only. 19" depth only, UV Grade A Birch Plywood, 3/4" backing. Spec PDF: /pdf/stadium-locker-spec/ (do not use model-s-locker-spec).
+// ESSENTIAL, Stadium Locker only. 19" depth only, UV Grade A Birch Plywood, 3/4" backing. Spec PDF: /spec-sheets/Stadium-Specification-Sheet.pdf (do not use model-s-locker-spec).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GetEstimate from '../components/GetEstimate.astro';
 import LockerAccessories from '../components/LockerAccessories.astro';
@@ -138,10 +138,6 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 							<label class="option-label">Accessories:</label>
 							<span class="option-value">Select add-ons to update price</span>
 							<div class="accessories-grid">
-								<button type="button" class="accessory-box" data-price="80" title="Lock box">
-									<span class="accessory-square"></span>
-									<span class="accessory-label">Lock box (+$80)</span>
-								</button>
 								<button type="button" class="accessory-box" data-price="75" title="Bottom cushion">
 									<span class="accessory-square"></span>
 									<span class="accessory-label">Bottom cushion (+$75)</span>
@@ -167,7 +163,7 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 					</div>
 
 
-					<GetEstimate product="Stadium locker" email label="3D lockers" />
+					<GetEstimate product="Stadium locker" look="model=st" />
 				</div>
 			</div>
 
@@ -180,8 +176,8 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 						<ProductSpecSheet productName="Stadium Locker" specs={stadiumSpecs} />
 						<h3 class="product-info-subheading">Downloads</h3>
 						<ul class="product-downloads-list">
+							<li><a href="/spec-sheets/Stadium-Specification-Sheet.pdf" target="_blank" rel="noopener noreferrer">Specification sheet PDF</a></li>
 							<li><a href="/pdf/installation-instructions/" target="_blank" rel="noopener noreferrer">Shipping and Assembly Instruction PDF</a></li>
-							<li><a href="/pdf/stadium-locker-spec/" target="_blank" rel="noopener noreferrer">Spec sheet (PDF)</a></li>
 							<li><a href="/colors/essential-wood-pdf.html" target="_blank" rel="noopener noreferrer">Essential Wood PDF</a></li>
 							<li><a href="/colors/cushion-colors-pdf.html" target="_blank" rel="noopener noreferrer">Cushion Colors PDF</a></li>
 						</ul>
@@ -198,8 +194,6 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 
 						<h3 class="product-info-subheading">Options</h3>
 						<ul class="product-options-list">
-							<li>Vented front panel for increased airflow</li>
-							<li>Secure lock box integrated into the upper compartment</li>
 							<li>Bottom cushion or both cushions for added seating comfort</li>
 							<li>Name plate and additional gear hooks</li>
 						</ul>

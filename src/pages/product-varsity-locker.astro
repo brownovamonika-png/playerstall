@@ -1,5 +1,5 @@
 ---
-// ESSENTIAL, Varsity only. 19" depth only, UV Grade A Birch Plywood. No dedicated spec PDF; uses Essential Wood PDF.
+// ESSENTIAL, Varsity only. 19" depth only, UV Grade A Birch Plywood. Spec PDF: /spec-sheets/Varsity-Specification-Sheet.pdf
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GetEstimate from '../components/GetEstimate.astro';
 import LockerAccessories from '../components/LockerAccessories.astro';
@@ -154,7 +154,7 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 					</div>
 
 
-					<GetEstimate product="Varsity locker" email label="3D lockers" />
+					<GetEstimate product="Varsity locker" look="model=va" />
 				</div>
 			</div>
 
@@ -167,6 +167,7 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 						<ProductSpecSheet productName="Varsity Locker" specs={varsitySpecs} />
 						<h3 class="product-info-subheading">Downloads</h3>
 						<ul class="product-downloads-list">
+							<li><a href="/spec-sheets/Varsity-Specification-Sheet.pdf" target="_blank" rel="noopener noreferrer">Specification sheet PDF</a></li>
 							<li><a href="/pdf/installation-instructions/" target="_blank" rel="noopener noreferrer">Shipping and Assembly Instruction PDF</a></li>
 							<li><a href="/colors/essential-wood-pdf.html" target="_blank" rel="noopener noreferrer">Essential Wood PDF</a></li>
 							<li><a href="/colors/cushion-colors-pdf.html" target="_blank" rel="noopener noreferrer">Cushion Colors PDF</a></li>
@@ -185,7 +186,6 @@ import WidthPhotos from '../components/WidthPhotos.astro';
 						<h3 class="product-info-subheading">Options</h3>
 						<ul class="product-options-list">
 							<li>UV Grade A Birch Plywood</li>
-							<li>Secure lock box integrated into the upper compartment</li>
 							<li>Bottom cushion for added seating comfort</li>
 							<li>Name plate and additional gear hooks</li>
 						</ul>

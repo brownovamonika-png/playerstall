@@ -1,9 +1,10 @@
 ---
+import { designLink } from '../lib/designLink';
 // The box under the photos on every Premium locker page. Opens the 3D designer on that locker.
 // The three rooms are Monika's, the same as on the homepage (10 Dec 2026).
 interface Props { look?: string }
 const { look = '' } = Astro.props;
-const href = '/design-your-locker' + (look ? '#' + look : '');
+const href = designLink(look);
 const rooms = ['dark brown', 'light grey', 'slate blue'];
 ---
 <div class="d3">

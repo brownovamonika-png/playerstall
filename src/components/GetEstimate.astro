@@ -2,7 +2,8 @@
 // Instead of a cart (Monika, 10 Dec 2026): design it in 3D, look at what is in stock, or email us.
 interface Props { product: string; look?: string; email?: boolean; small?: boolean; label?: string }
 const { product, look = '', email = false, small = false, label = 'Design my locker' } = Astro.props;
-const design = '/design-your-locker' + (look ? '#' + look : '');
+import { designLink } from '../lib/designLink';
+const design = designLink(look);
 const mail = 'mailto:team@playerstall.com?subject=' + encodeURIComponent('Estimate: ' + product);
 ---
 <div class:list={['ge', { 'ge-small': small }]} data-product={product}>
@@ -49,15 +50,50 @@ const mail = 'mailto:team@playerstall.com?subject=' + encodeURIComponent('Estima
 	// carry what they already picked on the page into the 3D locker or the email
 	document.querySelectorAll<HTMLElement>('.ge').forEach((box) => {
 		const page = document.querySelector('.product-detail');
+		let colorPicked = false; document.querySelector('#color-select')?.addEventListener('change', () => { colorPicked = true; });   // until they pick, the color in the photo
 		const picked = () => {
 			const inPage = page?.contains(box);
 			const color = document.querySelector<HTMLSelectElement>('#color-select');
 			return {
 				width: inPage ? (page!.querySelector('.width-swatch.active')?.textContent || '').trim() : '',
-				color: inPage && color ? (color.options[color.selectedIndex]?.textContent || '').trim() : '',
+				color: inPage && color ? (colorPicked ? (color.options[color.selectedIndex]?.textContent || '') : (page!.textContent!.match(/displayed in ((?:light|dark) gr[ae]y|[a-z ]*birch|[a-z]+)/i)?.[1] || '').replace(/gray/i, 'grey').replace(/^(natural )?birch( finish)?$/i, 'uv coated birch').replace(/^dark brown$/i, 'walnut')).trim() : '',
 				extras: inPage ? [...page!.querySelectorAll('.accessory-box.selected .accessory-label')].map((e) => (e.textContent || '').replace(/\s*\(.*$/, '').trim()) : [],
 			};
 		};
+		// The locker on this page, with the width, color and extras they picked (Monika, 10 Dec 2026)
+		const withChoices = (href: string, p: ReturnType<typeof picked>) => {
+			const [path, hash = ''] = href.split('#'), q = new URLSearchParams(hash), ess = ['sp', 'va', 'st'].includes(q.get('model') || '');
+			if (!q.has('model')) return href;
+			const w = parseInt(p.width, 10); if ([20, 22, 24, 26, 28, 30, 32].includes(w) || (ess && w === 18)) q.set('w', String(w));
+			const c = ({ walnut: 'walnut', maple: 'maple', 'uv coated birch': 'birch', white: 'white', cream: 'cream', 'light grey': 'lightgrey', blue: 'blue', red: 'red', 'dark grey': 'darkgrey', black: 'black' } as Record<string, string>)[p.color.toLowerCase()];
+			if (c && !ess) q.set('color', c);
+			const has = (r: RegExp) => p.extras.some((x) => r.test(x));
+			if (has(/cushion/i)) q.set('cushion', 'black');
+			if (has(/both cushions|top & bottom/i) && q.get('model') !== 'b') q.set('rest', 'yes');
+			if (has(/^4 hooks|^hooks/i)) q.set('hooks', 'black');
+			if (has(/name plate/i)) q.set('plate', 'black');
+			if (has(/logo/i) && q.get('model') !== 'sp') q.set('logo', 'a');
+			if (has(/lock ?box/i) && !ess && q.get('top') === 'cubby') q.set('top', 'lock');
+			if (!ess && q.get('model') !== 'b') {
+				if (has(/metal vented/i)) q.set('front', 'metal'); else if (has(/vented/i)) q.set('front', 'slot');
+				if (has(/drawer/i)) q.set('seat', 'drawer');
+				if (has(/angled/i)) q.set('base', 'angled');
+				if (has(/higher seat/i)) q.set('sh', 'high');
+				if (has(/open top/i)) { q.set('top', 'open'); q.set('h', '79'); }
+			}
+			return path + '#' + q;
+		};
+		// on a locker's own page every 3D link opens that locker: the menu, the pictures and the accessory pop-ups too
+		const own = box.querySelector<HTMLAnchorElement>('[data-ge=design]')?.getAttribute('href') || '';
+		if (page?.contains(box) && !box.classList.contains('ge-small') && own.includes('model=')) document.addEventListener('click', (e) => {
+			const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/design-your-locker"]');
+			if (!a || a.dataset.ge || a.target === '_blank') { if (!a?.closest('.ge-small')) return; }
+			const q = new URLSearchParams(own.split('#')[1]), mine = new URLSearchParams((a!.getAttribute('href') || '').split('#')[1] || '');
+			const ess = ['sp', 'va', 'st'].includes(q.get('model') || '');
+			mine.forEach((v, k) => { if (['cushion', 'hooks', 'plate'].includes(k) ? v !== 'none' : k === 'top' ? !ess && v === 'lock' : false) q.set(k, v); });
+			if (mine.get('top') === 'open' && !ess) { q.set('h', '79'); q.set('top', 'open'); q.set('model', 's'); q.set('skate', mine.get('skate') || 'none'); }
+			a!.href = withChoices('/design-your-locker#' + q, picked());
+		}, true);
 		box.addEventListener('click', (e) => {
 			const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-ge]');
 			if (!a) return;
@@ -66,12 +102,7 @@ const mail = 'mailto:team@playerstall.com?subject=' + encodeURIComponent('Estima
 				const lines = ['Hi PlayerStall,', '', 'Please send me an estimate for:', [box.dataset.product, p.width, p.color, ...p.extras].filter(Boolean).join(', '), '', 'How many:', 'My team or school:', 'My full address:', 'My phone:'];
 				a.href = a.href.split('&body=')[0] + '&body=' + encodeURIComponent(lines.join('\r\n'));
 			} else {
-				const [path, hash = ''] = a.getAttribute('href')!.split('#'), q = new URLSearchParams(hash);
-				if (!q.has('model') && !/premium/i.test(document.title) && box.dataset.product?.startsWith('Model') === false) return;
-				const w = parseInt(p.width, 10); if ([20, 22, 24, 26, 28, 30, 32].includes(w)) q.set('w', String(w));
-				const c = ({ walnut: 'walnut', maple: 'maple', 'uv coated birch': 'birch', white: 'white', cream: 'cream', 'light grey': 'lightgrey', blue: 'blue', red: 'red', 'dark grey': 'darkgrey', black: 'black' } as Record<string, string>)[p.color.toLowerCase()];
-				if (c) q.set('color', c);
-				a.setAttribute('href', path + (q.size ? '#' + q : ''));
+				a.href = withChoices(a.getAttribute('href')!, p);
 			}
 		});
 	});
