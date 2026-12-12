@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { province, sport } = Astro.props;
 const pagePath = `/${province.slug}-${sport.slug}-wood-lockers`;
-const pageUrl = `https://playerstall.com${pagePath}`;
+const pageUrl = `https://www.playerstall.com${pagePath}`;
 const title = `${province.name} ${sport.name} Wood Lockers | Custom Athletic Storage | PlayerStall`;
 const description = `Custom ${sport.name.toLowerCase()} wood lockers in ${province.name}. Canadian-owned since 1989, built for collegiate and professional programs with a five year guarantee and free design consultation.`;
 
@@ -40,8 +40,8 @@ const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://playerstall.com' },
-    { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://playerstall.com/products' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.playerstall.com' },
+    { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://www.playerstall.com/products' },
     { '@type': 'ListItem', position: 3, name: `${province.name} ${sport.name} Wood Lockers`, item: pageUrl },
   ],
 };
@@ -54,7 +54,7 @@ const serviceSchema = {
   provider: {
     '@type': 'Organization',
     name: 'PlayerStall',
-    url: 'https://playerstall.com',
+    url: 'https://www.playerstall.com',
   },
   areaServed: {
     '@type': 'AdministrativeArea',

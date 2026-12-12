@@ -54,8 +54,8 @@ const staticPages = [
 
 export const GET: APIRoute = async ({ site }) => {
 	// site.toString() comes back with a trailing slash, and every url below starts
-	// with one, which produced https://playerstall.com//products for every entry.
-	const baseUrl = (site?.toString() || 'https://playerstall.com').replace(/\/+$/, '');
+	// with one, which produced https://www.playerstall.com//products for every entry.
+	const baseUrl = (site?.toString() || 'https://www.playerstall.com').replace(/\/+$/, '');
 	
 	// Get all blog posts from content collection
 	const blogPosts = await getCollection('blog', isPublished);

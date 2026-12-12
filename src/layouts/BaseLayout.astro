@@ -22,7 +22,7 @@ const {
 	headerBlack = false,
 	ogImage = "https://playerstall.b-cdn.net/images/logos/logo-playerstall-oswald-black.png",
 	ogImageAlt = "PlayerStall. Custom wood sports lockers for college and pro teams. over 35 years, 5 year warranty.",
-	canonical = Astro.url.pathname === "/" ? "https://playerstall.com" : `https://playerstall.com${Astro.url.pathname}`,
+	canonical = Astro.url.pathname === "/" ? "https://www.playerstall.com" : `https://www.playerstall.com${Astro.url.pathname}`,
 	isArticle = false,
 	articlePublishedTime,
 } = Astro.props;
@@ -40,7 +40,7 @@ CARD_PHOTOS['/product-wood-locker-bench'] = ['https://playerstall.b-cdn.net/imag
 CARD_PHOTOS['/product-stick-rack'] = ['/images/essential/stick-rack-walnut-01.jpg', '/images/essential/stick-rack-walnut-02.jpg', '/images/essential/stick-rack-walnut-03.jpg'];
 
 // Ensure canonical URL doesn't have trailing slash (except for homepage)
-const canonicalUrl = canonical.endsWith('/') && canonical !== "https://playerstall.com" 
+const canonicalUrl = canonical.endsWith('/') && canonical !== "https://www.playerstall.com" 
 	? canonical.slice(0, -1) 
 	: canonical;
 ---

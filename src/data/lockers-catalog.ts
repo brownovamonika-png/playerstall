@@ -4,7 +4,7 @@
  */
 import { MODEL_X_HERO_IMAGE } from './model-x-assets';
 
-export const SITE_ORIGIN = 'https://playerstall.com' as const;
+export const SITE_ORIGIN = 'https://www.playerstall.com' as const;
 
 export const PRICE_VALID_UNTIL = '2026-12-31';
 

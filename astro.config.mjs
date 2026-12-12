@@ -10,7 +10,7 @@ import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://playerstall.com',
+  site: 'https://www.playerstall.com',
   output: 'static',
   adapter: vercel(),
   integrations: [mdx()],

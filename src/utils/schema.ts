@@ -149,7 +149,7 @@ export function generateLocalBusinessSchema() {
 		"description": "Premium wood sports lockers manufacturer specializing in custom athletic lockers for collegiate and professional teams. over 35 years experience with five year guarantee.",
 		"image": "https://playerstall.b-cdn.net/images/logos/logo-playerstall-oswald-black.png",
 		"logo": "https://playerstall.b-cdn.net/images/logos/logo-playerstall-oswald-black.png",
-		"url": "https://playerstall.com",
+		"url": "https://www.playerstall.com",
 		"telephone": "+11231245678901",
 		"email": "team@playerstall.com",
 		"priceRange": "$$",

@@ -1,5 +1,5 @@
 # Robots.txt for PlayerStall / playerstall.com
-# https://playerstall.com/robots.txt
+# https://www.playerstall.com/robots.txt
 
 User-agent: *
 Allow: /
@@ -33,7 +33,7 @@ Allow: /*.svg$
 Allow: /*.webp$
 
 # Sitemap location
-Sitemap: https://playerstall.com/sitemap.xml
+Sitemap: https://www.playerstall.com/sitemap.xml
 
 # Crawl-delay for specific bots (optional - only if experiencing server load issues)
 # User-agent: Googlebot

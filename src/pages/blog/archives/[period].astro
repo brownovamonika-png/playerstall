@@ -51,13 +51,13 @@ const posts = allEntries
 const monthLabel = new Date(year, month - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 const pageTitle = `Blog archives: ${monthLabel} | PlayerStall`;
 const pageDescription = `Blog posts from PlayerStall published in ${monthLabel}.`;
-const archiveUrl = `https://playerstall.com/blog/archives/${period}`;
+const archiveUrl = `https://www.playerstall.com/blog/archives/${period}`;
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://playerstall.com' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://playerstall.com/blog' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.playerstall.com' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.playerstall.com/blog' },
     { '@type': 'ListItem', position: 3, name: `Archives: ${monthLabel}`, item: archiveUrl },
   ],
 };
@@ -72,7 +72,7 @@ const collectionSchema = {
     itemListElement: posts.map((post, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: `https://playerstall.com${post.url}`,
+      url: `https://www.playerstall.com${post.url}`,
       name: post.title,
     })),
   },

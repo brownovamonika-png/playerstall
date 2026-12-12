@@ -7,7 +7,7 @@ import { buildLockersItemList } from '../utils/locker-jsonld';
 
 const productsSchema = buildLockersItemList(
 	LOCKERS_CATALOG_SORTED,
-	'https://playerstall.com/products/',
+	'https://www.playerstall.com/products/',
 );
 
 // BreadcrumbList Schema
@@ -19,13 +19,13 @@ const breadcrumbSchema = {
 			"@type": "ListItem",
 			"position": 1,
 			"name": "Home",
-			"item": "https://playerstall.com"
+			"item": "https://www.playerstall.com"
 		},
 		{
 			"@type": "ListItem",
 			"position": 2,
 			"name": "Our Products",
-			"item": "https://playerstall.com/products"
+			"item": "https://www.playerstall.com/products"
 		}
 	]
 };
@@ -34,7 +34,7 @@ const breadcrumbSchema = {
 <BaseLayout 
 	title="Wood Sports Locker Models & Pricing | PlayerStall" 
 	description="Custom wood sports lockers built in 10–12 weeks. Price match guarantee. Eight locker tiers from $399. 5 year warranty. Free design consultation."
-	canonical="https://playerstall.com/products"
+	canonical="https://www.playerstall.com/products"
 >
 	<!-- Schema.org Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify(productsSchema)} slot="head" />
