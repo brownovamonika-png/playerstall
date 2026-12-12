@@ -1,0 +1,52 @@
+---
+// Free Locker Collection PDF for an email (Monika, 12 Dec 2026: "do your best so most people see us").
+// On a test copy (localhost) nothing is sent. The email goes to team@ through HQ (and Formspree as a backup), then the download shows on the page. Nothing is emailed by itself.
+---
+<section class="lb" aria-labelledby="lb-h">
+	<div class="lb-in">
+		<img class="lb-cover" src="/lookbook/cover.png" alt="PlayerStall Locker Collection 2026" width="300" loading="lazy" />
+		<div>
+			<div class="lb-k">Free download</div>
+			<h2 id="lb-h" class="lb-h">See every locker we make</h2>
+			<p class="lb-p">Get the PlayerStall Locker Collection 2026: every model, color and option in one PDF, ready to share with your coaches and athletic director.</p>
+			<form class="lb-f" id="lb-f">
+				<input type="email" name="email" required placeholder="Your email" aria-label="Your email" />
+				<input type="text" name="team" placeholder="Team or school (optional)" aria-label="Team or school" />
+				<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="lb-hp" aria-hidden="true" />
+				<button type="submit">Get the PDF</button>
+			</form>
+			<p class="lb-done" id="lb-done" hidden>Thank you! <a href="/lookbook/PlayerStall-Locker-Collection-2026.pdf" target="_blank" rel="noopener">Open the Locker Collection (PDF)</a></p>
+			<small class="lb-s">No spam, just lockers.</small>
+		</div>
+	</div>
+</section>
+<script>
+	const f = document.getElementById('lb-f') as HTMLFormElement | null
+	f?.addEventListener('submit', async (e) => {
+		e.preventDefault()
+		const d = new FormData(f)
+		d.set('message', 'Downloaded the Locker Collection PDF from ' + location.pathname)
+		d.set('_form', 'lookbook')
+		const post = (url: string, h?: Record<string, string>) => fetch(url, { method: 'POST', body: d, headers: h }).then((r) => r.ok, () => false)
+		if (/(^|\.)playerstall\.com$/.test(location.hostname)) await Promise.all([post('https://playerstall-hq.vercel.app/api/website-lead'), post('https://formspree.io/f/xqedgojb', { Accept: 'application/json' })])
+		f.hidden = true
+		;(document.getElementById('lb-done') as HTMLElement).hidden = false
+	})
+</script>
+<style>
+	.lb { padding: 100px 24px; border-top: 1px solid #eee; background: #fff; }
+	.lb-in { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 64px; align-items: center; }
+	.lb-cover { width: 100%; height: auto; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+	.lb-k { font: 500 13px 'Yantramanav', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #999; }
+	.lb-k::before { content: ''; display: inline-block; width: 18px; height: 2px; background: #FE5900; vertical-align: middle; margin-right: 10px; }
+	.lb-h { font: 600 clamp(28px, 3vw, 40px)/1.1 'Oswald', sans-serif; text-transform: uppercase; color: #111; margin: 14px 0 16px; }
+	.lb-p { font: 400 18px/1.6 'Yantramanav', sans-serif; color: #555; margin: 0 0 26px; max-width: 520px; }
+	.lb-f { display: flex; flex-wrap: wrap; gap: 12px; max-width: 600px; }
+	.lb-f input { flex: 1 1 200px; font: 400 17px 'Yantramanav', sans-serif; padding: 15px 16px; border: 1px solid #ddd; border-radius: 0; }
+	.lb-f button { font: 600 15px 'Oswald', sans-serif; letter-spacing: .12em; text-transform: uppercase; background: #111; color: #fff; border: 0; padding: 15px 26px; cursor: pointer; }
+	.lb-hp { position: absolute; left: -9999px; }
+	.lb-done { font: 500 18px 'Yantramanav', sans-serif; color: #111; }
+	.lb-done a { color: #FE5900; }
+	.lb-s { display: block; margin-top: 12px; color: #aaa; font: 400 14px 'Yantramanav', sans-serif; }
+	@media (max-width: 760px) { .lb-in { grid-template-columns: 1fr; gap: 32px; } .lb-cover { max-width: 220px; } }
+</style>

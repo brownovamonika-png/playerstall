@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LookbookSignup from '../../components/LookbookSignup.astro';
 import { lockersForSportUi, LOCKERS_CATALOG_SORTED } from '../../data/lockers-catalog';
 import { buildLockersItemList } from '../../utils/locker-jsonld';
 
@@ -606,6 +607,7 @@ const sportLockersItemList = buildLockersItemList(
 		}))
 	})} />
 )}
+<LookbookSignup />
 </BaseLayout>
 
 <style>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { isPublished } from '../../lib/published';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LookbookSignup from '../../components/LookbookSignup.astro';
 import BlogImage from '../../components/BlogImage.astro';
 import { getBlogHeroUrl } from '../../lib/blog-hero';
 import { slugify } from '../../lib/slug';
@@ -336,6 +337,7 @@ const heroAlt = post.heroImageAlt ?? post.title;
       </div>
     </section>
   </article>
+<LookbookSignup />
 </BaseLayout>
 
 <style>
