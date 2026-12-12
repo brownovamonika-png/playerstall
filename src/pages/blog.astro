@@ -24,7 +24,6 @@ const posts = mdxPosts
 	.sort((a, b) => b.dateSort - a.dateSort);
 
 const categories = [...new Set(posts.map(p => p.category).filter(Boolean))].sort();
-const latestPosts = posts.slice(0, 4);
 const allTags = [...new Set(posts.flatMap(p => p.tags).filter(Boolean))].sort().slice(0, 20);
 
 const POSTS_PER_PAGE = 5;
@@ -118,23 +117,7 @@ const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
 					</ul>
 				</div>
 
-				<div class="qodef-widget qodef-widget-latest">
-					<h4 class="qodef-widget-title">latest posts</h4>
-					<div class="qodef-latest-list">
-						{latestPosts.map(post => (
-							<a href={post.url} class="qodef-latest-item">
-								<div class="qodef-latest-thumb">
-									<img src={post.heroImage} alt={post.title} loading="lazy" width="150" height="150" />
-								</div>
-								<div class="qodef-latest-text">
-									<span class="qodef-latest-date">{post.date}</span>
-									<span class="qodef-latest-title">{post.title}</span>
-								</div>
-							</a>
-						))}
-					</div>
-				</div>
-
+				{/* Latest posts left out on this page: the list beside it already starts with the newest posts, so the same pictures showed twice (Monika, 12 Dec 2026). */}
 				<div class="qodef-widget qodef-widget-tags">
 					<h4 class="qodef-widget-title">Tags</h4>
 					<div class="qodef-tag-cloud">

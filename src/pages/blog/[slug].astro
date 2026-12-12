@@ -32,18 +32,6 @@ export async function getStaticPaths() {
       heroImage: e.data.heroImage,
       tags: e.data.tags,
     });
-    const relatedEntries = sameCategory
-      .slice(0, 3)
-      .map(toRelated);
-    if (relatedEntries.length < 3) {
-      const rest = sorted
-        .filter((e) => e.slug !== entry.slug && !sameCategory.some((s) => s.slug === e.slug))
-        .slice(0, 3 - relatedEntries.length);
-      for (const e of rest) {
-        relatedEntries.push(toRelated(e));
-      }
-    }
-
     const sidebarCategories = [...new Set(sorted.map((e) => e.data.category).filter(Boolean))].sort().map((cat) => ({ name: cat, slug: slugify(cat) }));
     const sidebarLatestPosts = sorted
       .filter((e) => e.slug !== entry.slug)
@@ -56,6 +44,22 @@ export async function getStaticPaths() {
         heroImage: e.data.heroImage,
         tags: e.data.tags,
       }));
+
+    // No picture twice on one page (Monika, 12 Dec 2026: "blog have repeating images"): a related post is skipped when it is
+    // already in Latest posts, or when its picture is already on the page (this post's own picture, its photos, or a Latest picture).
+    const file = (u?: string) => String(u || '').split('/').pop()!.toLowerCase();
+    const heroOf = (e: typeof sorted[0]) => file(getBlogHeroUrl({ slug: e.slug, heroImage: e.data.heroImage, category: e.data.category, tags: e.data.tags }));
+    const latestSlugs = new Set(sidebarLatestPosts.map((p) => p.slug));
+    const used = new Set([heroOf(entry), ...sorted.filter((e) => latestSlugs.has(e.slug)).map(heroOf)]);
+    const body = String(entry.body || '').toLowerCase();
+    const relatedEntries: ReturnType<typeof toRelated>[] = [];
+    for (const e of [...sameCategory, ...sorted.filter((x) => x.slug !== entry.slug && !sameCategory.includes(x))]) {
+      if (relatedEntries.length >= 3) break;
+      const h = heroOf(e);
+      if (latestSlugs.has(e.slug) || used.has(h) || (h && body.includes(h))) continue;
+      used.add(h);
+      relatedEntries.push(toRelated(e));
+    }
 
     const allTags = [...new Set(sorted.flatMap((e) => e.data.tags || []).filter(Boolean))].sort().slice(0, 20);
 
