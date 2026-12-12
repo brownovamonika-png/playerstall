@@ -536,6 +536,8 @@ const sportLockersItemList = buildLockersItemList(
 		</section>
 	)}
 
+	<LookbookSignup />
+
 	<!-- Taste the Victory Banner -->
 	<section class="topscorer-banner" style={`background-image: url('${sport === 'wrestling' ? '/images/blog-2026/wrestling-banner-bg.jpg' : 'https://playerstall.b-cdn.net/images/'}${sport === 'football' ? 'h1-img-3.jpg' : sport === 'hockey' ? 'hockey-arena-wide.png' : sport === 'basketball' ? 'basketball-court-arena.png' : sport === 'soccer' ? 'soccer-field-stadium.png' : sport === 'lacrosse' ? 'lacrosse-field-game.png' : sport === 'wrestling' ? '' : 'lacrosse-field-hero.jpg'}');`}>
 		<div class="topscorer-banner-overlay"></div>
@@ -607,7 +609,6 @@ const sportLockersItemList = buildLockersItemList(
 		}))
 	})} />
 )}
-<LookbookSignup />
 </BaseLayout>
 
 <style>
