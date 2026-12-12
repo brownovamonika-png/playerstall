@@ -6,11 +6,210 @@
 // the warehouse can never disagree. Built 2026-11-21, UV 28 count updated 2026-12-04.
 import BaseLayout from '../layouts/BaseLayout.astro';
 const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
+// Product data for Google (free product listings). Same ids, prices and photos as
+// Workspace/PlayerStall/Get-Found/google-product-feed-usa.tsv.
+const productData = {
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Product",
+   "sku": "ps-s-24-black",
+   "name": "PlayerStall Model S Wood Sports Locker, 24 in Wide, Black",
+   "description": "PlayerStall Model S wood sports locker, 24 in wide, in Black. 23 in deep x 24 in wide x 75.6 in tall. Built from 3/4 in (19 mm) furniture plywood with a melamine finish. In stock and ready to ship. Add a lock box, seat cushion, hooks, name plate or your team logo. Orders start at 2 lockers.",
+   "image": "https://www.playerstall.com/images/in-stock/widths/model-s-black-24.webp",
+   "brand": {
+    "@type": "Brand",
+    "name": "PlayerStall"
+   },
+   "color": "Black",
+   "material": "Plywood",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.playerstall.com/in-stock?locker=ps-s-24-black",
+    "price": "689.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+   }
+  },
+  {
+   "@type": "Product",
+   "sku": "ps-s-24-dark-brown",
+   "name": "PlayerStall Model S Wood Sports Locker, 24 in Wide, Dark Brown",
+   "description": "PlayerStall Model S wood sports locker, 24 in wide, in Dark Brown. 23 in deep x 24 in wide x 76 in tall. Built from 3/4 in (19 mm) furniture plywood with a melamine finish. In stock and ready to ship. Add a lock box, seat cushion, hooks, name plate or your team logo. Orders start at 2 lockers.",
+   "image": "https://www.playerstall.com/images/in-stock/widths/model-s-dark-brown-24.jpg",
+   "brand": {
+    "@type": "Brand",
+    "name": "PlayerStall"
+   },
+   "color": "Dark Brown",
+   "material": "Plywood",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.playerstall.com/in-stock?locker=ps-s-24-dark-brown",
+    "price": "709.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+   }
+  },
+  {
+   "@type": "Product",
+   "sku": "ps-s-28-dark-brown",
+   "name": "PlayerStall Model S Wood Sports Locker, 28 in Wide, Dark Brown",
+   "description": "PlayerStall Model S wood sports locker, 28 in wide, in Dark Brown. 23 in deep x 28 in wide x 76 in tall. Built from 3/4 in (19 mm) furniture plywood with a melamine finish. In stock and ready to ship. Add a lock box, seat cushion, hooks, name plate or your team logo. Cushion included. Orders start at 2 lockers.",
+   "image": "https://www.playerstall.com/images/in-stock/widths/model-s-dark-brown-28.jpg",
+   "brand": {
+    "@type": "Brand",
+    "name": "PlayerStall"
+   },
+   "color": "Dark Brown",
+   "material": "Plywood",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.playerstall.com/in-stock?locker=ps-s-28-dark-brown",
+    "price": "779.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+   }
+  },
+  {
+   "@type": "Product",
+   "sku": "ps-s-28-uv-coated-wood",
+   "name": "PlayerStall Model S Wood Sports Locker, 28 in Wide, UV coated wood",
+   "description": "PlayerStall Model S wood sports locker, 28 in wide, in UV coated wood. 23 in deep x 28 in wide x 76 in tall. Built from 3/4 in (19 mm) furniture plywood with a melamine finish. In stock and ready to ship. Add a lock box, seat cushion, hooks, name plate or your team logo. Orders start at 2 lockers.",
+   "image": "https://www.playerstall.com/images/in-stock/widths/model-s-uv-28.jpg",
+   "brand": {
+    "@type": "Brand",
+    "name": "PlayerStall"
+   },
+   "color": "UV coated wood",
+   "material": "Plywood",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.playerstall.com/in-stock?locker=ps-s-28-uv-coated-wood",
+    "price": "739.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+   }
+  },
+  {
+   "@type": "Product",
+   "sku": "ps-s-30-black",
+   "name": "PlayerStall Model S Wood Sports Locker, 30 in Wide, Black",
+   "description": "PlayerStall Model S wood sports locker, 30 in wide, in Black. 23 in deep x 30 in wide x 75.6 in tall. Built from 3/4 in (19 mm) furniture plywood with a melamine finish. In stock and ready to ship. Add a lock box, seat cushion, hooks, name plate or your team logo. Orders start at 2 lockers.",
+   "image": "https://www.playerstall.com/images/in-stock/widths/model-s-black-30.webp",
+   "brand": {
+    "@type": "Brand",
+    "name": "PlayerStall"
+   },
+   "color": "Black",
+   "material": "Plywood",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.playerstall.com/in-stock?locker=ps-s-30-black",
+    "price": "789.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+   }
+  },
+  {
+   "@type": "Product",
+   "sku": "ps-s-30-dark-brown",
+   "name": "PlayerStall Model S Wood Sports Locker, 30 in Wide, Dark Brown",
+   "description": "PlayerStall Model S wood sports locker, 30 in wide, in Dark Brown. 23 in deep x 30 in wide x 76 in tall. Built from 3/4 in (19 mm) furniture plywood with a melamine finish. In stock and ready to ship. Add a lock box, seat cushion, hooks, name plate or your team logo. Orders start at 2 lockers.",
+   "image": "https://www.playerstall.com/images/in-stock/widths/model-s-dark-brown-30.jpg",
+   "brand": {
+    "@type": "Brand",
+    "name": "PlayerStall"
+   },
+   "color": "Dark Brown",
+   "material": "Plywood",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.playerstall.com/in-stock?locker=ps-s-30-dark-brown",
+    "price": "829.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+   }
+  },
+  {
+   "@type": "Product",
+   "sku": "ps-s-32-dark-brown",
+   "name": "PlayerStall Model S Wood Sports Locker, 32 in Wide, Dark Brown",
+   "description": "PlayerStall Model S wood sports locker, 32 in wide, in Dark Brown. 23 in deep x 32 in wide x 76 in tall. Built from 3/4 in (19 mm) furniture plywood with a melamine finish. In stock and ready to ship. Add a lock box, seat cushion, hooks, name plate or your team logo. Cushion included. Orders start at 2 lockers.",
+   "image": "https://www.playerstall.com/images/in-stock/widths/model-s-dark-brown-32.jpg",
+   "brand": {
+    "@type": "Brand",
+    "name": "PlayerStall"
+   },
+   "color": "Dark Brown",
+   "material": "Plywood",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.playerstall.com/in-stock?locker=ps-s-32-dark-brown",
+    "price": "829.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+   }
+  },
+  {
+   "@type": "Product",
+   "sku": "ps-s-32-uv-coated-wood",
+   "name": "PlayerStall Model S Wood Sports Locker, 32 in Wide, UV coated wood",
+   "description": "PlayerStall Model S wood sports locker, 32 in wide, in UV coated wood. 23 in deep x 32 in wide x 76 in tall. Built from 3/4 in (19 mm) furniture plywood with a melamine finish. In stock and ready to ship. Add a lock box, seat cushion, hooks, name plate or your team logo. Orders start at 2 lockers.",
+   "image": "https://www.playerstall.com/images/in-stock/widths/model-s-uv-32.jpg",
+   "brand": {
+    "@type": "Brand",
+    "name": "PlayerStall"
+   },
+   "color": "UV coated wood",
+   "material": "Plywood",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.playerstall.com/in-stock?locker=ps-s-32-uv-coated-wood",
+    "price": "789.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+   }
+  },
+  {
+   "@type": "Product",
+   "sku": "ps-x-24-light-gray",
+   "name": "PlayerStall Model X Wood Sports Locker, 24 in Wide, Light Gray",
+   "description": "PlayerStall Model X wood sports locker, 24 in wide, in Light Gray. 23.6 in deep x 24 in wide x 75.6 in tall. Built from 3/4 in (19 mm) furniture plywood with a melamine finish. In stock and ready to ship. Add a lock box, seat cushion, hooks, name plate or your team logo. Lock box and 3-slot vented front included. Orders start at 2 lockers.",
+   "image": "https://www.playerstall.com/images/in-stock/widths/model-x-light-grey-24.webp",
+   "brand": {
+    "@type": "Brand",
+    "name": "PlayerStall"
+   },
+   "color": "Light Gray",
+   "material": "Plywood",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.playerstall.com/in-stock?locker=ps-x-24-light-gray",
+    "price": "769.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+   }
+  }
+ ]
+};
 ---
 <BaseLayout
   title="In Stock & Ready to Ship | PlayerStall"
   description="Wood sports lockers, ready to ship now. Orders start at just 2 lockers. Custom orders 10-12 weeks."
 >
+<Fragment slot="head">
+	<script type="application/ld+json" set:html={JSON.stringify(productData)} />
+</Fragment>
 <section class="ps-hero-section">
   <div class="ps-hero-bg"><img src="https://playerstall.b-cdn.net/images/h1-img-8.jpg" alt="" class="ps-hero-img"></div>
   <div class="ps-hero-overlay"></div>
@@ -54,7 +253,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
   <h2 id="h-ready" class="ps-hidden-head">Ready to ship</h2>
 
   <div class="ps-list" id="list-ready">
-  <div class="ps-row" id="card-ready-0" data-base="689"
+  <div class="ps-row" id="card-ready-0" data-sku="ps-s-24-black" data-base="689"
        data-style="Model S" data-color="Black" data-width="24">
     <div class="ps-row-pic">
       <img src="/images/in-stock/widths/model-s-black-24.webp" alt="Model S in Black" loading="lazy">
@@ -140,7 +339,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       </div>
     </div>
   </div>
-  <div class="ps-row" id="card-ready-1" data-base="709"
+  <div class="ps-row" id="card-ready-1" data-sku="ps-s-24-dark-brown" data-base="709"
        data-style="Model S" data-color="Dark Brown" data-width="24">
     <div class="ps-row-pic">
       <img src="/images/in-stock/widths/model-s-dark-brown-24.jpg" alt="Model S in Dark Brown" loading="lazy">
@@ -226,7 +425,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       </div>
     </div>
   </div>
-  <div class="ps-row" id="card-ready-2" data-base="779"
+  <div class="ps-row" id="card-ready-2" data-sku="ps-s-28-dark-brown" data-base="779"
        data-style="Model S" data-color="Dark Brown" data-width="28">
     <div class="ps-row-pic">
       <img src="/images/in-stock/widths/model-s-dark-brown-28.jpg" alt="Model S in Dark Brown" loading="lazy">
@@ -304,7 +503,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       </div>
     </div>
   </div>
-  <div class="ps-row" id="card-ready-3" data-base="739"
+  <div class="ps-row" id="card-ready-3" data-sku="ps-s-28-uv-coated-wood" data-base="739"
        data-style="Model S" data-color="UV coated wood" data-width="28">
     <div class="ps-row-pic">
       <img src="/images/in-stock/widths/model-s-uv-28.jpg" alt="Model S in UV coated wood" loading="lazy">
@@ -390,7 +589,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       </div>
     </div>
   </div>
-  <div class="ps-row" id="card-ready-4" data-base="789"
+  <div class="ps-row" id="card-ready-4" data-sku="ps-s-30-black" data-base="789"
        data-style="Model S" data-color="Black" data-width="30">
     <div class="ps-row-pic">
       <img src="/images/in-stock/widths/model-s-black-30.webp" alt="Model S in Black" loading="lazy">
@@ -476,7 +675,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       </div>
     </div>
   </div>
-  <div class="ps-row" id="card-ready-5" data-base="829"
+  <div class="ps-row" id="card-ready-5" data-sku="ps-s-30-dark-brown" data-base="829"
        data-style="Model S" data-color="Dark Brown" data-width="30">
     <div class="ps-row-pic">
       <img src="/images/in-stock/widths/model-s-dark-brown-30.jpg" alt="Model S in Dark Brown" loading="lazy">
@@ -562,7 +761,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       </div>
     </div>
   </div>
-  <div class="ps-row" id="card-ready-6" data-base="829"
+  <div class="ps-row" id="card-ready-6" data-sku="ps-s-32-dark-brown" data-base="829"
        data-style="Model S" data-color="Dark Brown" data-width="32">
     <div class="ps-row-pic">
       <img src="/images/in-stock/widths/model-s-dark-brown-32.jpg" alt="Model S in Dark Brown" loading="lazy">
@@ -640,7 +839,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       </div>
     </div>
   </div>
-  <div class="ps-row" id="card-ready-7" data-base="789"
+  <div class="ps-row" id="card-ready-7" data-sku="ps-s-32-uv-coated-wood" data-base="789"
        data-style="Model S" data-color="UV coated wood" data-width="32">
     <div class="ps-row-pic">
       <img src="/images/in-stock/widths/model-s-uv-32.jpg" alt="Model S in UV coated wood" loading="lazy">
@@ -726,7 +925,7 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
       </div>
     </div>
   </div>
-  <div class="ps-row" id="card-ready-8" data-base="769"
+  <div class="ps-row" id="card-ready-8" data-sku="ps-x-24-light-gray" data-base="769"
        data-style="Model X" data-color="Light Gray" data-width="24">
     <div class="ps-row-pic">
       <img src="/images/in-stock/widths/model-x-light-grey-24.webp" alt="Model X in Light Gray" loading="lazy">
@@ -1146,5 +1345,19 @@ const feed = import.meta.env.PUBLIC_HQ_STOCK_FEED ?? '';
     .ps-rlinks a.ps-btn { padding:11px 20px; }
   }
 
+</style>
+<script>
+  // ?locker=ps-s-24-black (links from Google product listings): show that locker.
+  (() => {
+    const sku = new URLSearchParams(location.search).get('locker');
+    if (!sku) return;
+    const row = document.querySelector('.ps-row[data-sku="' + CSS.escape(sku) + '"]');
+    if (!row) return;
+    row.classList.add('ps-row--picked');
+    requestAnimationFrame(() => row.scrollIntoView({ block: 'center' }));
+  })();
+</script>
+<style is:global>
+  .ps-row--picked { outline: 2px solid #FE5900; outline-offset: 6px; border-radius: 4px; }
 </style>
 </BaseLayout>
