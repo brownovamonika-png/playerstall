@@ -43,6 +43,8 @@ CARD_PHOTOS['/product-stick-rack'] = ['/images/essential/stick-rack-walnut-01.jp
 const canonicalUrl = canonical.endsWith('/') && canonical !== "https://www.playerstall.com" 
 	? canonical.slice(0, -1) 
 	: canonical;
+// Facebook, LinkedIn and X need a full address for the share picture.
+const ogImageAbs = ogImage.startsWith('/') ? `https://www.playerstall.com${ogImage}` : ogImage;
 ---
 
 <!DOCTYPE html>
@@ -73,7 +75,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://www.playe
 		)}
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={ogImage} />
+		<meta property="og:image" content={ogImageAbs} />
 		<meta property="og:image:alt" content={ogImageAlt} />
 		<meta property="og:site_name" content="PlayerStall | Custom Sports Lockers" />
 		<meta property="og:locale" content="en_US" />
@@ -84,7 +86,7 @@ const canonicalUrl = canonical.endsWith('/') && canonical !== "https://www.playe
 		<meta name="twitter:creator" content="@playerstallsl" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image" content={ogImageAbs} />
 		<meta name="twitter:image:alt" content={ogImageAlt} />
 		
 		<!-- Favicon -->

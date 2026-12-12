@@ -13,8 +13,6 @@ const staticPages = [
 	{ url: '/our-process', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/gallery', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/blog', priority: '0.8', changefreq: 'daily' },
-	{ url: '/hockey', priority: '0.8', changefreq: 'monthly' },
-	{ url: '/sport', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/locations', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/request-a-quote', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/accessories', priority: '0.7', changefreq: 'monthly' },
@@ -34,13 +32,11 @@ const staticPages = [
 	{ url: '/sport/baseball', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/sport/soccer', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/sport/lacrosse', priority: '0.7', changefreq: 'monthly' },
-	{ url: '/spec-sheets', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/how-it-works', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/warranty', priority: '0.6', changefreq: 'yearly' },
 	{ url: '/installation-guide', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/sports', priority: '0.7', changefreq: 'monthly' },
 	// Product pages that were missing
-	{ url: '/product-model-x', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/product-model-b', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/product-corner-locker', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/product-stick-rack', priority: '0.7', changefreq: 'monthly' },
@@ -67,10 +63,8 @@ export const GET: APIRoute = async ({ site }) => {
 		'football-locker-room-design-guide',
 		'college-sports-lockers-buyer-guide',
 		'basketball-lockers-complete-guide-to-custom-athletic-storage-solutions',
-		'wood-vs-metal-sports-lockers-comparison',
 		'complete-guide-custom-sports-lockers',
-		'college-athletic-locker-guide',
-		'hockey-wood-lockers-complete-guide'
+		'college-athletic-locker-guide'
 	];
 
 	// Programmatic state + sport pages
