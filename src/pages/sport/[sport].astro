@@ -413,6 +413,9 @@ const sportLockersItemList = buildLockersItemList(
 		</div>
 	</section>
 
+	<!-- Locker Collection signup, right under the last locker (Semi Pro), Monika 12 Dec 2026 -->
+	<LookbookSignup />
+
 	<!-- ═══════ HIGHLIGHTS GRID (checkerboard layout) ═══════ -->
 	{sport !== 'hockey' && data.highlights && data.highlights.length > 0 && (
 		<section class="sp-highlights" aria-label={`${titleLabel} highlights`}>
@@ -535,8 +538,6 @@ const sportLockersItemList = buildLockersItemList(
 			</div>
 		</section>
 	)}
-
-	<LookbookSignup />
 
 	<!-- Taste the Victory Banner -->
 	<section class="topscorer-banner" style={`background-image: url('${sport === 'wrestling' ? '/images/blog-2026/wrestling-banner-bg.jpg' : 'https://playerstall.b-cdn.net/images/'}${sport === 'football' ? 'h1-img-3.jpg' : sport === 'hockey' ? 'hockey-arena-wide.png' : sport === 'basketball' ? 'basketball-court-arena.png' : sport === 'soccer' ? 'soccer-field-stadium.png' : sport === 'lacrosse' ? 'lacrosse-field-game.png' : sport === 'wrestling' ? '' : 'lacrosse-field-hero.jpg'}');`}>
