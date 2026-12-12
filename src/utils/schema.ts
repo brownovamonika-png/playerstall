@@ -172,11 +172,11 @@ export function generateLocalBusinessSchema() {
 		},
 		"areaServed": "US",
 		"sameAs": [
-			"https://instagram.com/playerstalllockers",
+			"https://www.instagram.com/playerstall_sports_lockers/",
 			"https://www.facebook.com/profile.php?id=61595350106232",
 			"https://www.tiktok.com/@playerstallsportslockers",
-			"https://www.pinterest.com/playerstall/",
-			"https://x.com/playerstallsl"
+			"https://x.com/playerstallsl",
+			"https://www.linkedin.com/company/playerstallsportslockers/"
 		]
 	};
 }
