@@ -323,6 +323,9 @@ if (!sport || !SPORT_DATA[sport]) {
 const data = SPORT_DATA[sport];
 const titleLabel = data.title.replace(' Lockers', '');
 const isDark = !!data.highlights && data.highlights.length > 0;
+// A photo already in the checkerboard is not shown again in the strip under it (Monika, 12 Dec 2026: "why do the same images repeat").
+const shown = new Set(sport !== 'hockey' ? (data.highlights || []).map((h) => h.image).filter(Boolean) : []);
+const galleryLeft = data.gallery.map((img, i) => ({ img, alt: data.galleryAlts?.[i] })).filter((g) => !shown.has(g.img));
 
 // SEO-enhanced titles for all sports
 const pageTitles: Record<string, string> = {
@@ -434,15 +437,17 @@ const sportLockersItemList = buildLockersItemList(
 	)}
 
 	<!-- ═══════ BOTTOM GALLERY (4 images) ═══════ -->
+	{galleryLeft.length > 0 && (
 	<section class="sp-gallery" aria-label={`${titleLabel} imagery`}>
 		<div class="sp-gallery-grid">
-		{data.gallery.map((img, i) => (
+		{galleryLeft.map((g, i) => (
 			<div class="sp-gallery-item">
-				<img src={img} alt={data.galleryAlts?.[i] || `${titleLabel} ${i + 1}`} loading="lazy" />
+				<img src={g.img} alt={g.alt || `${titleLabel} ${i + 1}`} loading="lazy" />
 			</div>
 		))}
 		</div>
 	</section>
+	)}
 
 	<!-- ═══════ CTA SECTION (Materials We Use Style) ═══════ -->
 	<section class="home-shop-section">
