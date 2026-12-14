@@ -7,18 +7,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	description="PlayerStall 5-year warranty details, wood locker care guide, and maintenance tips. Modular design means easy part replacement. over 35 years of craftsmanship behind every locker."
 >
 	<Fragment slot="head">
-		<script type="application/ld+json">
-		{JSON.stringify({
+		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "BreadcrumbList",
 			"itemListElement": [
 				{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.playerstall.com"},
 				{"@type": "ListItem", "position": 2, "name": "Warranty & Care", "item": "https://www.playerstall.com/warranty"}
 			]
-		})}
-		</script>
-		<script type="application/ld+json">
-		{JSON.stringify({
+		})}></script>
+		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "FAQPage",
 			"mainEntity": [
@@ -47,8 +44,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 					}
 				}
 			]
-		})}
-		</script>
+		})}></script>
 	</Fragment>
 
 	<!-- Hero -->

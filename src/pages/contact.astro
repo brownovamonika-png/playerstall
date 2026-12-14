@@ -9,8 +9,7 @@ const thankYouUrl = `${Astro.url.origin}/thank-you`;
 	description="Start your custom wood locker room project with a free consultation. over 35 years serving collegiate and pro teams. Ships nationwide. Match any US competitor's price."
 >
 	<Fragment slot="head">
-		<script type="application/ld+json">
-		{JSON.stringify({
+		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "LocalBusiness",
 			"name": "PlayerStall",
@@ -33,18 +32,15 @@ const thankYouUrl = `${Astro.url.origin}/thank-you`;
 			"areaServed": "US",
 			"priceRange": "$$",
 			"description": "Custom wood sports lockers for collegiate and professional teams. over 35 years experience. Ships nationwide."
-		})}
-		</script>
-		<script type="application/ld+json">
-		{JSON.stringify({
+		})}></script>
+		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "BreadcrumbList",
 			"itemListElement": [
 				{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.playerstall.com"},
 				{"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.playerstall.com/contact"}
 			]
-		})}
-		</script>
+		})}></script>
 	</Fragment>
 
 	<!-- Hero Section (same image and style as blog) -->

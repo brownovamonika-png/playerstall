@@ -7,16 +7,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	description="Check the status of your PlayerStall locker room project. Track your order from design approval through production, shipping, and installation."
 >
 	<Fragment slot="head">
-		<script type="application/ld+json">
-		{JSON.stringify({
+		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "BreadcrumbList",
 			"itemListElement": [
 				{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.playerstall.com"},
 				{"@type": "ListItem", "position": 2, "name": "Project Status", "item": "https://www.playerstall.com/project-status"}
 			]
-		})}
-		</script>
+		})}></script>
 	</Fragment>
 
 	<!-- Hero -->
