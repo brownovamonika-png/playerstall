@@ -48,8 +48,9 @@ export function generateProductSchema(product: Product) {
 			"url": product.productUrl,
 			"priceCurrency": "USD",
 			"price": product.price,
-			"priceValidUntil": "2026-12-31",
+			"priceValidUntil": "2027-12-31",
 			"availability": "https://schema.org/InStock",
+			"hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": ["US", "CA"], "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/RestockingFees", "restockingFee": 25},
 			"seller": {
 				"@type": "Organization",
 				"name": "PlayerStall"

@@ -6,7 +6,7 @@ import { MODEL_X_HERO_IMAGE } from './model-x-assets';
 
 export const SITE_ORIGIN = 'https://www.playerstall.com' as const;
 
-export const PRICE_VALID_UNTIL = '2026-12-31';
+export const PRICE_VALID_UNTIL = '2027-12-31';
 
 export function toAbsoluteImageUrl(src: string): string {
 	if (src.startsWith('http://') || src.startsWith('https://')) {

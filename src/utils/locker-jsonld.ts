@@ -7,6 +7,18 @@ import {
 
 type Entry = LockerCatalogEntry;
 
+/** Returns (Monika, 14 Dec 2026): only if something is wrong, within 30 days of delivery,
+ *  25% restocking fee, customer pays shipping back. Google Merchant listings field. */
+export const RETURN_POLICY = {
+	'@type': 'MerchantReturnPolicy' as const,
+	applicableCountry: ['US', 'CA'],
+	returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+	merchantReturnDays: 30,
+	returnMethod: 'https://schema.org/ReturnByMail',
+	returnFees: 'https://schema.org/RestockingFees',
+	restockingFee: 25,
+};
+
 function brandNode() {
 	return { '@type': 'Brand' as const, name: 'PlayerStall' };
 }
@@ -26,6 +38,7 @@ function listOffer(entry: Entry) {
 		price: entry.listPriceUsd,
 		priceValidUntil: PRICE_VALID_UNTIL,
 		availability: 'https://schema.org/InStock',
+		hasMerchantReturnPolicy: RETURN_POLICY,
 		seller: sellerNode(),
 	};
 }
@@ -75,6 +88,7 @@ export function buildLockerAggregateOffer(entry: Entry) {
 		availability: 'https://schema.org/InStock',
 		priceValidUntil: PRICE_VALID_UNTIL,
 		url: toAbsoluteProductUrl(entry.slugPath),
+		hasMerchantReturnPolicy: RETURN_POLICY,
 	};
 }
 
