@@ -1,0 +1,186 @@
+{
+ "pool": [
+  [
+   "/nl/img/blog-pool/00-m-x-db.webp",
+   "Model X in dark brown"
+  ],
+  [
+   "/nl/img/blog-pool/01-m-z-dg.webp",
+   "Model Z in dark grey"
+  ],
+  [
+   "/nl/img/blog-pool/02-m-l-lg.webp",
+   "Model L in light grey"
+  ],
+  [
+   "/nl/img/blog-pool/03-m-s-db.webp",
+   "Model S in dark brown"
+  ],
+  [
+   "/nl/img/blog-pool/04-m-b-dg.webp",
+   "Model B in dark grey"
+  ],
+  [
+   "/nl/img/blog-pool/05-shelf-sp-2.webp",
+   "Semi Pro in UV birch"
+  ],
+  [
+   "/nl/img/blog-pool/06-m-x-lg.webp",
+   "Model X in light grey"
+  ],
+  [
+   "/nl/img/blog-pool/07-m-z-db.webp",
+   "Model Z in dark brown"
+  ],
+  [
+   "/nl/img/blog-pool/08-m-l-dg.webp",
+   "Model L in dark grey"
+  ],
+  [
+   "/nl/img/blog-pool/09-m-s-lg.webp",
+   "Model S in light grey"
+  ],
+  [
+   "/nl/img/blog-pool/10-m-b-db.webp",
+   "Model B in dark brown"
+  ],
+  [
+   "/nl/img/blog-pool/11-shelf-va-2.webp",
+   "Varsity in UV birch"
+  ],
+  [
+   "/nl/img/blog-pool/12-m-x-dg.webp",
+   "Model X in dark grey"
+  ],
+  [
+   "/nl/img/blog-pool/13-m-z-lg.webp",
+   "Model Z in light grey"
+  ],
+  [
+   "/nl/img/blog-pool/14-m-l-db.webp",
+   "Model L in dark brown"
+  ],
+  [
+   "/nl/img/blog-pool/15-m-s-dg.webp",
+   "Model S in dark grey"
+  ],
+  [
+   "/nl/img/blog-pool/16-m-b-lg.webp",
+   "Model B in light grey"
+  ],
+  [
+   "/nl/img/blog-pool/17-shelf-st-2.webp",
+   "Stadium in UV birch"
+  ],
+  [
+   "/nl/img/blog-pool/18-hero-model-s-oak-01.webp",
+   "Model S in oak"
+  ],
+  [
+   "/nl/img/blog-pool/19-hero-model-l-walnut-01.webp",
+   "Model L in walnut"
+  ],
+  [
+   "/nl/img/blog-pool/20-hero-model-s-black-01.webp",
+   "Model S in black"
+  ],
+  [
+   "/nl/img/blog-pool/21-hero-model-b-light-grey-lock-box-01.webp",
+   "Model B in light grey with a lock box"
+  ],
+  [
+   "/nl/img/blog-pool/22-hero-stadium-01.webp",
+   "Stadium lockers"
+  ],
+  [
+   "/nl/img/blog-pool/23-hero-model-x.webp",
+   "Model X lockers"
+  ],
+  [
+   "/nl/img/blog-pool/24-hero-model-l-oak-01.webp",
+   "Model L in oak"
+  ],
+  [
+   "/nl/img/blog-pool/25-hero-model-s-walnut-lock-box-01.webp",
+   "Model S in walnut with a lock box"
+  ],
+  [
+   "/nl/img/blog-pool/26-hero-varsity-01.webp",
+   "Varsity lockers"
+  ],
+  [
+   "/nl/img/blog-pool/27-hero-model-s-light-grey-cubbies-01.webp",
+   "Model S in light grey with cubbies"
+  ],
+  [
+   "/nl/img/blog-pool/28-hero-semi-pro-01.webp",
+   "Semi Pro lockers"
+  ],
+  [
+   "/nl/img/blog-pool/29-hero-model-l.webp",
+   "Model L lockers"
+  ],
+  [
+   "/nl/img/blog-pool/30-hero-model-s-birch-vented-front-01.webp",
+   "Model S in birch with a vented front"
+  ],
+  [
+   "/nl/img/blog-pool/31-hero-stick-rack-walnut-01.webp",
+   "Stick rack in walnut"
+  ],
+  [
+   "/nl/img/blog-pool/32-hero-model-s-black-lock-box-01.webp",
+   "Model S in black with a lock box"
+  ],
+  [
+   "/nl/img/blog-pool/33-hero-stadium-birch-01.webp",
+   "Stadium in birch"
+  ],
+  [
+   "/nl/img/blog-pool/34-hero-model-s-walnut-open-top-01.webp",
+   "Model S in walnut with an open top"
+  ],
+  [
+   "/nl/img/blog-pool/35-hero-varsity-birch-01.webp",
+   "Varsity in birch"
+  ],
+  [
+   "/nl/img/blog-pool/36-hero-model-s-cubbies.webp",
+   "Model S lockers with cubbies"
+  ],
+  [
+   "/nl/img/blog-pool/37-hero-semi-pro-birch-01.webp",
+   "Semi Pro in birch"
+  ],
+  [
+   "/nl/img/blog-pool/38-hero-model-s-open-cubby.webp",
+   "Model S lockers with an open cubby"
+  ],
+  [
+   "/nl/img/blog-pool/39-hero-model-s-drawer.webp",
+   "Model S lockers with a drawer"
+  ],
+  [
+   "/nl/img/blog-pool/40-ps-s-24-black-0000.webp",
+   "Model S in black"
+  ],
+  [
+   "/nl/img/blog-pool/41-ps-s-28-uv-coated-wood-0000.webp",
+   "Model S in UV coated wood"
+  ],
+  [
+   "/nl/img/blog-pool/42-ps-s-30-dark-brown-0000.webp",
+   "Model S in dark brown"
+  ],
+  [
+   "/nl/img/blog-pool/43-ps-x-24-light-gray-1000.webp",
+   "Model X in light grey"
+  ]
+ ],
+ "keep": {
+  "iowa-western-wrestling-locker-room-case-study": [
+   "/nl/img/blog-pool/keep-iowa-western-wrestling-locker-room-case-study.webp",
+   "The Iowa Western wrestling locker room"
+  ]
+ }
+}
