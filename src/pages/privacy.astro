@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+// Privacy page (Monika, 18 Dec 2026): the site uses Google Analytics and Microsoft Clarity, estimate and contact forms,
+// and the 3D designer's Save my design (email optional). Same words as the new-look privacy page.
+const S = [
+	['Who we are', ['PlayerStall builds wood sports lockers for teams across the USA and Canada. We are based in Langley, British Columbia, Canada.',
+		'Questions about your information? Email us at <a href="mailto:team@playerstall.com">team@playerstall.com</a>. A real person answers.']],
+	['What we collect', ['<b>When you ask for an estimate or email us:</b> your name, email, team or school, where the lockers are going, and the lockers you picked. A phone number only if you give us one.',
+		'<b>When you save a design in the 3D designer:</b> the locker you designed. Your email only if you type it in.',
+		'<b>When you visit the site:</b> we use Google Analytics and Microsoft Clarity to see how the site is used: which pages people open, how they found us, what device they use and roughly where they are. Clarity also shows us clicks and scrolling so we can fix what is hard to use. It hides what you type.']],
+	['Why we use it', ['To make your estimate, build and ship your order, answer your questions and send your assembly instructions.',
+		'To make the site easier to use. We look at visits as a whole, not to follow any one person.']],
+	['Who we share it with', ['We never sell your information.',
+		'We only share what is needed to get your order to you: the shipping company and, for orders to the USA, the customs broker. Google and Microsoft process the visit statistics, and our website and email providers store the information for us.']],
+	['Cookies', ['Google Analytics and Microsoft Clarity use small files called cookies to count visits. The site works without them, and you can block or delete cookies in your browser settings at any time.']],
+	['How long we keep it', ['We keep order records as long as we need them for your order, your warranty and our tax records. Visit statistics are kept by Google and Microsoft for their standard time.']],
+	['Your choices', ['You can ask us to show you what we have about you, fix it, or delete it. Just email <a href="mailto:team@playerstall.com">team@playerstall.com</a> and we will take care of it.']],
+];
+---
+
+<BaseLayout
+	title="Privacy | PlayerStall"
+	description="What PlayerStall collects when you visit, ask for an estimate or save a design, why we use it, and how to ask us to fix or delete it."
+>
+	<section class="pv-hero">
+		<div class="container">
+			<h1>Privacy</h1>
+			<p>What we collect, why, and how we look after it. Short and in plain words.</p>
+		</div>
+	</section>
+	<section class="pv-body">
+		<div class="container">
+			{S.map(([h, ps]) => (
+				<div class="pv-row">
+					<h2>{h}</h2>
+					<div>{(ps as string[]).map((x) => <p set:html={x} />)}</div>
+				</div>
+			))}
+			<p class="pv-date">Last updated 18 December 2026.</p>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.pv-hero{background:#0d0d0d;color:#fff;padding:140px 0 70px}
+	.pv-hero h1{margin:0;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(56px,10vw,130px);line-height:.9;text-transform:uppercase}
+	.pv-hero p{max-width:560px;margin:22px 0 0;color:#cfcfcf;font-size:19px;line-height:1.5}
+	.pv-body{background:#fff;padding:50px 0 90px}
+	.pv-row{display:grid;grid-template-columns:minmax(180px,320px) 1fr;gap:40px;padding:36px 0;border-top:1px solid #e3e3e3}
+	.pv-row h2{margin:0;font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;line-height:1.05;text-transform:uppercase;color:#0d0d0d}
+	.pv-row p{margin:0 0 14px;max-width:720px;font-size:17px;line-height:1.65;color:#444}
+	.pv-row :global(b){color:#0d0d0d;font-weight:500}
+	.pv-row :global(a){color:#0d0d0d;border-bottom:2px solid #fe5900;text-decoration:none}
+	.pv-date{margin-top:24px;color:#888;font-size:14px}
+	@media(max-width:760px){.pv-hero{padding:110px 0 50px}.pv-row{grid-template-columns:1fr;gap:10px;padding:26px 0}}
+</style>
