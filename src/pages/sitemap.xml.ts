@@ -6,12 +6,9 @@ import { programmaticStates, programmaticSports, woodVsMetalSports, levelMarketP
 // Static pages with priorities
 const staticPages = [
 	{ url: '', priority: '1.0', changefreq: 'weekly' }, // Homepage
-	{ url: '/products', priority: '0.9', changefreq: 'weekly' },
-	{ url: '/shop', priority: '0.9', changefreq: 'weekly' },
 	{ url: '/design-your-locker', priority: '0.9', changefreq: 'weekly' },
 	{ url: '/contact', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/in-stock', priority: '0.9', changefreq: 'daily' },
-	{ url: '/our-process', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/gallery', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/blog', priority: '0.8', changefreq: 'daily' },
 	{ url: '/locations', priority: '0.7', changefreq: 'monthly' },
