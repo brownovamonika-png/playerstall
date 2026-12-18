@@ -372,6 +372,11 @@
       "source": "/playerstall-color-palette.html",
       "destination": "https://www.playerstall.com/",
       "permanent": false
+    },
+    {
+      "source": "/sports",
+      "destination": "/#sports",
+      "permanent": true
     }
   ],
   "headers": [
