@@ -1,0 +1,44 @@
+---
+// Page not found, in the new look (Monika, 18 Dec 2026)
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found | PlayerStall" description="This page has moved. See our wood sports lockers, design yours in 3D or shop the lockers in stock.">
+  <Fragment slot="head"><meta name="robots" content="noindex" /><link rel="stylesheet" href="/nl/prog.css" /></Fragment>
+  <main class="nf9">
+    <section class="nf9-h">
+      <i aria-hidden="true">404</i>
+      <div class="nf9-in">
+        <small>Page not found</small>
+        <h1>This page<br />has moved</h1>
+        <p>The link may be old, or the page has a new home. Here is where most teams go next.</p>
+        <div class="nf9-b">
+          <a class="nf9-p" href="/#lockers">See the lockers</a>
+          <a class="nf9-s" href="/design-your-locker">Design yours in 3D</a>
+          <a class="nf9-s" href="/in-stock">In stock now</a>
+        </div>
+        <ul class="nf9-l">
+          <li><a href="/#sports">Lockers by sport</a></li>
+          <li><a href="/gallery">Gallery</a></li>
+          <li><a href="/how-it-works">How it works</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+<style is:global>
+.nf9-h{position:relative;overflow:hidden;background:#0d0d0d;color:#fff;padding:170px 6vw 120px;min-height:78vh;box-sizing:border-box;display:flex;align-items:center}
+.nf9-h>i{position:absolute;right:-2vw;bottom:-6vw;font:normal 600 min(38vw,560px)/.8 'Oswald',sans-serif;color:rgba(255,255,255,.06);pointer-events:none;letter-spacing:-.02em}
+.nf9-in{position:relative;z-index:1;max-width:760px}
+.nf9-in small{display:block;font:600 13px/1 'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FE5900;margin-bottom:22px}
+.nf9-in h1{font:600 clamp(48px,8vw,110px)/.92 'Oswald',sans-serif;text-transform:uppercase;margin:0 0 26px;color:#fff}
+.nf9-in p{font:400 19px/1.6 'Yantramanav',sans-serif;color:#bdbdbd;max-width:520px;margin:0 0 38px}
+.nf9-b{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:46px}
+.nf9-b a{display:inline-block;font:600 14px/1 'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:18px 28px;transform:skewX(-12deg)}
+.nf9-p{background:#FE5900;color:#0d0d0d}.nf9-s{border:1px solid rgba(255,255,255,.35);color:#fff}
+.nf9-b a:hover{opacity:.85}
+.nf9-l{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.nf9-l a{font:500 15px/1 'Yantramanav',sans-serif;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:4px}
+@media(max-width:700px){.nf9-h{padding:130px 24px 90px}.nf9-b a{padding:15px 20px;font-size:13px}}
+</style>
