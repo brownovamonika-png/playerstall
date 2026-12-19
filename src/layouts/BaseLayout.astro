@@ -52,18 +52,8 @@ import NlFooter from '../components/NlFooter.astro';
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<!-- Google Tag Manager (GA4 and other tags are configured in the container, not via hardcoded gtag) -->
-		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-		})(window,document,'script','dataLayer','GTM-5J3PPW7D');</script>
-		<!-- End Google Tag Manager -->
-		<!-- Google Analytics 4 (property "Playerstall website", G-SESQY1JBMG), added directly because the Tag Manager container is empty. Monika 17 Dec 2026 -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-SESQY1JBMG"></script>
-		<script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SESQY1JBMG');</script>
-		<!-- Microsoft Clarity: visit replays and heat maps, project PlayerStall (team@playerstall.com), Monika 17 Dec 2026 -->
-		<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zuv6npm3p9");</script>
+		<!-- Tag Manager, Google Analytics, Clarity: loaded late so photos come first (Monika, 19 Dec 2026) -->
+		<script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SESQY1JBMG");dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});(function(c){c.clarity=c.clarity||function(){(c.clarity.q=c.clarity.q||[]).push(arguments)}})(window);(function(){var done=0;function go(){if(done)return;done=1;["https://www.googletagmanager.com/gtm.js?id=GTM-5J3PPW7D","https://www.googletagmanager.com/gtag/js?id=G-SESQY1JBMG","https://www.clarity.ms/tag/zuv6npm3p9"].forEach(function(u){var j=document.createElement("script");j.async=true;j.src=u;document.head.appendChild(j)})}addEventListener("load",function(){setTimeout(go,2500)});["touchstart","scroll","mousemove","keydown"].forEach(function(e){addEventListener(e,function(){setTimeout(go,800)},{once:true,passive:true})})})();</script>
 
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
