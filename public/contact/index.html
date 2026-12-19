@@ -263,7 +263,87 @@ footer{background:var(--we);margin-top:40px;padding:64px 0}footer .w{display:gri
 .tp9 button.on{border-color:#0d0d0d}
 
 .pn2[hidden],.xt9[hidden]{display:none!important}
-.q-lg{position:absolute;z-index:3;left:5vw;top:28px;font:600 30px/1 Oswald;letter-spacing:.08em;color:#fff}@media(max-width:800px){.q-lg{left:24px;top:30px;font-size:26px}}.q-cap{position:absolute;left:0;bottom:0;margin:0;color:#fff;font:500 17px/1.2 Yantramanav;padding:12px 30px 12px 20px;isolation:isolate}.q-cap:before{content:"";position:absolute;z-index:-1;inset:0 0 0 -30px;background:#0d0d0d;transform:skewX(-12deg)}.q-cap b{font:600 21px/1.1 Oswald;text-transform:uppercase;display:block;color:#fff}
+
+/* picker fits on one screen (Monika, 18 Dec 2026) */
+@media(min-width:1001px){.pk{padding-top:40px!important;min-height:0!important}.pk .p2{min-height:700px!important}.pk .pc{padding-top:18px!important;padding-bottom:18px!important}
+.pk .pn2{margin-top:10px!important}.pk .sl9{margin-top:6px!important}.pk .sz button,.pk .sx button{min-height:0!important;height:40px!important;padding-top:0!important;padding-bottom:0!important}
+.pk .tm{margin-bottom:10px!important;height:48px!important}.pk .fan{transform:scale(.62);transform-origin:50% 100%;margin-top:-62px!important}
+.pk .pp5{margin-top:12px!important;margin-bottom:10px!important}.pk .yp9{display:none!important}.pk .xt9{margin-bottom:0}}
+
+/* intro button 26% smaller on phones (Monika, 18 Dec 2026) */
+@media(max-width:800px){.hero4 .w .btn{font-size:11.1px;padding:14.8px 22.2px;letter-spacing:.1em}}
+
+/* picker fits smaller laptop screens (Monika, 18 Dec 2026) */
+@media (min-width:801px) and (max-height:880px){.pk .pc{zoom:.88}}
+
+/* phone: the whole picker on one screen, short paint chips (Monika, 19 Dec 2026) */
+@media(max-width:800px){
+.pk .p1{display:none!important}
+.pk .p2{height:38svh!important;min-height:0!important}
+.pk .p2 .ad{top:10px!important;left:12px!important}
+.pk .p2 .ad b{font-size:17px!important}
+.pk .p2 .ad span{font-size:12px!important}
+.pk .p2 .ms9,.pk .p2 .ct{display:none!important}
+.pk .p2 .sg{left:10px!important;right:10px!important;bottom:6px!important}
+.pk .p2 .sg span{font-size:9px!important;line-height:1.15!important}
+.pk .p3 .pc{padding-top:8px!important;padding-bottom:0!important}
+.pk .pn2{margin:8px 0 4px!important;font-size:14px!important}
+.pk .sz button,.pk .sx button{padding:6px 0!important;font-size:15px!important}
+.pk .tm button{padding:8px 0 6px!important;font-size:13px!important}
+.pk .fan{height:64px!important;width:250px!important;transform:none!important;margin:4px auto 0!important;clip-path:inset(-30px -30px 0 -30px)!important}
+.pk .fan button{height:96px!important;width:30px!important;margin-left:-15px!important;bottom:-38px!important;transform-origin:50% 150%!important;transform:rotate(calc((var(--i) - 4.5)*7deg))!important}
+.pk .fan .on{transform:rotate(calc((var(--i) - 4.5)*7deg)) translateY(-12px)!important}
+.pk .fan span{height:12px!important}
+.pk .fan+.pn2{margin-top:6px!important}
+.pk .tp9{margin-top:4px!important;gap:3px!important}
+.pk .tp9 button{padding:2px 2px 1px!important;border-bottom-width:3px!important}
+.pk .xt9 button{padding:6px 8px!important;font-size:12px!important}
+.pk .bt9{margin-top:8px!important;padding-top:8px!important;padding-bottom:8px!important}
+.pk .bt9 .pp5 b{font-size:30px!important}
+.pk .p2{height:33svh!important}
+.pk .tm{height:36px!important;margin:4px 0 6px!important}
+.pk .tm button{padding:10px 0 0!important}
+.pk .tm+.pn2{margin-top:6px!important}
+.pk .pn2:first-child{margin-top:2px!important}
+.pk .sz,.pk .sx{gap:4px!important}
+.pk .xt9{margin-top:2px!important}
+}
+
+/* phone: one screen per part (Monika, 19 Dec 2026): intro film + locker build-up on screen 1, then 4 lockers a screen */
+@media(max-width:800px){
+.sp{height:max(300px,calc(100svh - 56.25vw - 197px))!important}
+.sp img{height:84%!important;top:8%!important}
+.s5{padding:14px 0 6px!important}.s5 .st{margin-top:6px!important}.s5 h2{font-size:34px!important}
+.s5 ul li>span{height:188px!important;margin:6px 0 4px!important}
+.s5 .tn img{max-height:180px!important;height:180px!important;width:auto!important}
+.s5 li>span>i{font-size:190px!important;line-height:188px!important}
+.s5 .nm9 b{font-size:19px!important;line-height:1.1!important}.s5 .nm9 .tg{margin-top:4px!important}.s5 .nm9 .tg small{padding:5px 12px 6px!important;font-size:17px!important}
+.s5 .nt{display:none!important}
+}
+
+/* phone: bigger PLAYERSTALL in the opening film (Monika, 19 Dec 2026): the film is zoomed in, logos at the sides trimmed */
+@media(max-width:800px){
+.hero4 .fl video{height:80vw!important;width:100%!important;object-fit:cover!important}
+.sp{height:max(300px,calc(100svh - 80vw - 197px))!important}
+}
+
+/* phone: the locker info card opens as a panel at the bottom of the screen; tap Back or outside to close (Monika, 19 Dec 2026) */
+.bd9{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60}
+.bk.sh9{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto!important;height:auto!important;max-height:82svh;overflow:auto;margin:0!important;transform:none!important;backface-visibility:visible!important;z-index:61;padding:20px 20px 18px!important;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.bk.sh9 .un{font-size:16px!important;padding:12px 0 8px!important}
+@media(max-width:800px){.s5 li.f .fr{transform:none!important}}
+.s5.sh9w{position:fixed!important;left:0;top:0;width:0;height:0;padding:0!important;margin:0!important;overflow:visible;z-index:61;background:none!important;border:0!important}
+.s5.sh9w .bk.sh9 p{display:block!important}
+@media(max-width:800px){.s5.e3 ul{justify-content:center}.s5.e3 ul li{width:calc(50% - 6px)!important;flex:0 0 calc(50% - 6px)!important;margin:0!important}}   /* Essential 2 a row on phones like Premium (Monika, 19 Dec 2026) */
+/* once the whole locker shows, the loose pieces go away (one stuck out at the left side) (Monika, 19 Dec 2026) */
+.sp.run .bl img:not(.fu){animation:snap .29s cubic-bezier(.5,.05,.8,.75) var(--d) both,gone9 0s var(--t) forwards}
+@keyframes gone9{to{visibility:hidden}}
+@media(max-width:800px){.pk .p2 .ad{max-width:38%!important;right:auto!important}.pk .p2 .ad span{display:block!important;margin-top:4px}}   /* step text wraps under the title, never over the locker (Monika, 19 Dec 2026) */
+
+/* Extra long: the picture grows 3 in (76 mm) from the floor up (Monika, 19 Dec 2026) */
+.p2 .s0{transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.p2.xh9 .s0{transform:translate(-50%,0) scaleY(1.039)!important;transform-origin:50% 100%}
+.q-lg{position:absolute;z-index:3;left:5vw;top:28px;font:600 30px/1 Oswald;letter-spacing:.08em;color:#fff}@media(max-width:800px){.q-lg{left:24px;top:28px;font-size:26px}}.q-cap{position:absolute;left:0;bottom:0;margin:0;color:#fff;font:500 17px/1.2 Yantramanav;padding:12px 30px 12px 20px;isolation:isolate}.q-cap:before{content:"";position:absolute;z-index:-1;inset:0 0 0 -30px;background:#0d0d0d;transform:skewX(-12deg)}.q-cap b{font:600 21px/1.1 Oswald;text-transform:uppercase;display:block;color:#fff}
 .c-h{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:min(100vh,900px);background:#0d0d0d;overflow:hidden}.c-l{position:relative;padding:120px 4vw 60px 5vw;color:#fff;display:flex;flex-direction:column;justify-content:center}.c-l h1{color:#fff;font-size:min(13vw,200px);line-height:.88;letter-spacing:-.02em;margin:0 0 30px}.c-l p{font-size:21px;max-width:32ch;margin:0 0 30px}.c-em{align-self:flex-start;position:relative;isolation:isolate;font:600 min(2.7vw,38px)/1 Oswald;color:#0d0d0d;padding:20px 30px;margin-left:8px;white-space:nowrap}.c-em:before{content:"";position:absolute;z-index:-1;inset:0;background:#fe5900;transform:skewX(-12deg);transition:background .2s}.c-em:hover:before{background:#ff7a33}.c-em:focus-visible{outline:3px solid #fff;outline-offset:6px}.c-ad{margin:34px 0 0!important;font-size:16px!important;color:#b9b9b9}
 .c-r{position:relative;isolation:isolate;padding:110px 5vw 60px 7vw;display:flex;flex-direction:column;justify-content:center}.c-r:before{content:"";position:absolute;z-index:-1;inset:0 -20vh 0 0;background:#fff;border-left:16px solid #fe5900;transform:skewX(-6deg)}.c-r h2{font-size:46px;margin:0 0 24px}.c-f{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}.c-f label,.c-f fieldset{display:block;font-size:16px;font-weight:500;border:0;padding:0;margin:0;min-width:0}.c-f .full{grid-column:1/-1}.c-f input:not([type=radio]),.c-f textarea{display:block;width:100%;margin-top:6px;padding:14px 16px;font:400 18px/1.3 Yantramanav;color:#0d0d0d;background:#f1f0ee;border:0;border-bottom:3px solid transparent;border-radius:0}.c-f input:focus,.c-f textarea:focus{outline:0;border-color:#fe5900;background:#f8f7f5}.c-f textarea{min-height:112px;resize:vertical}.c-f legend{padding:0;margin-bottom:8px}
 .c-ch{display:flex;flex-wrap:wrap;gap:8px;padding-left:5px}.c-ch label{position:relative}.c-ch input{position:absolute;opacity:0}.c-ch span{display:block;padding:13px 20px;background:#f1f0ee;font:500 17px/1 Oswald;text-transform:uppercase;transform:skewX(-12deg);cursor:pointer}.c-ch input:checked+span{background:#0d0d0d;color:#fff}.c-ch input:focus-visible+span{outline:3px solid #fe5900;outline-offset:2px}.c-f .btn{justify-self:start;border:0;cursor:pointer}.c-ok{display:none}.c-ok h2{font-size:min(7vw,96px);line-height:.95}.c-ok p{font-size:20px;max-width:34ch}.c-ok small{display:block;margin-top:24px;font-size:15px;color:#6b6b6b}.c-r.sent .c-ask{display:none}.c-r.sent .c-ok{display:block}
