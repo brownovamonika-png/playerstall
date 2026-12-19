@@ -124,7 +124,15 @@ dialog h2{font-size:40px!important;line-height:1.05!important}.ph{font-size:22px
 .bar .lgt{font-size:30px!important;line-height:1!important}
 @media(max-width:860px){.bar{height:66px!important}.bar .lgt{font-size:26px!important}}
 @media(max-width:860px){.bar .lk{font-size:12px!important;margin-right:64px!important;align-self:center}}
-</style><style>/* 3 looks to compare (Monika, 18 Dec 2026). Looks only: every option, price and button works as before. */
+</style><style>#em9{position:fixed;right:24px;bottom:24px;z-index:90;width:min(380px,calc(100vw - 32px));background:#fff;border:1px solid #e3e3e1;box-shadow:0 12px 40px rgba(0,0,0,.14);padding:22px 22px 20px}
+#em9[hidden]{display:none}
+#em9 .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:24px;line-height:1;color:#8a8a88;cursor:pointer}
+#em9 .h{margin:0 0 6px;font:600 20px/1.1 Oswald;text-transform:uppercase;letter-spacing:.03em;color:#111}
+#em9 p{margin:0;font:400 15px/1.5 Yantramanav;color:#5d5d5b}
+#em9 .r{display:flex;gap:8px;margin-top:14px}
+#em9 input{flex:1;min-width:0;font:400 15px Yantramanav;padding:10px 12px;border:1px solid #d6d6d4;border-radius:0}
+#em9 button[type=submit]{font:600 14px Oswald;letter-spacing:.1em;text-transform:uppercase;padding:0 18px;border:0;background:#FE5900;color:#fff;cursor:pointer}
+#em9 .ty{margin-top:8px;color:#111}@media(max-width:860px){#em9{right:16px;bottom:96px}}</style><style>/* 3 looks to compare (Monika, 18 Dec 2026). Looks only: every option, price and button works as before. */
 /* 1 Night: black stage like the sport pages, orange where it counts */
 .lk1 #stage{background:#141414;border-left-color:#fe5900}
 .lk1 #letter{color:#1f1f1f}
@@ -4280,4 +4288,17 @@ document.querySelector('#b-pic').addEventListener('click',async()=>{F.hidden=fal
  const r=await post({hash:hashNow(),price:(document.querySelector('#price')||{}).textContent||''});id=r.id||null});
 F.onsubmit=async e=>{e.preventDefault();const email=I.value.trim();if(!email)return;if(!id){const r=await post({hash:hashNow(),price:(document.querySelector('#price')||{}).textContent||'',email});F.hidden=true;P.querySelector('.ty').hidden=false;return}
  await post({id,email});F.hidden=true;P.querySelector('.ty').hidden=false;setTimeout(()=>P.hidden=true,4000)};
+P.querySelector('.x').onclick=()=>P.hidden=true})()</script><div id="em9" hidden role="dialog" aria-label="Email me my design"><button type="button" class="x" aria-label="Close">&times;</button><p class="h">Love your locker?</p>
+<form><p>Leave your email and we will send you your design and price, so you have it for later.</p><div class="r"><input type="email" required placeholder="you@team.com" aria-label="Your email"><button type="submit">Send</button></div></form>
+<p class="ty" hidden>Thank you! Your design is on its way.</p></div>
+<script>(()=>{const P=document.querySelector('#em9'),F=P.querySelector('form'),I=P.querySelector('input'),K='ps-em9',t0=Date.now();let n=0,done=!!sessionStorage.getItem(K);
+const stop=()=>{done=true;try{sessionStorage.setItem(K,'1')}catch(e){}};
+document.addEventListener('click',e=>{if(!e.target.closest('#em9,#sv9,.mnav,.mbtn,header'))n++},true);
+['#b-pic','#b-quote'].forEach(q=>{const b=document.querySelector(q);if(b)b.addEventListener('click',()=>{stop();P.hidden=true})});
+const tick=setInterval(()=>{if(done){clearInterval(tick);return}const busy=document.querySelector('dialog[open]')||!document.querySelector('#sv9').hidden;
+ if(Date.now()-t0>60000&&n>=8&&!busy){P.hidden=false;stop();clearInterval(tick)}},3000);
+const hashNow=()=>{if(/model=/.test(location.hash))return location.hash;const d=document.querySelector('#ldlg'),b=document.querySelector('#b-link');if(!b||!d)return location.hash;b.click();const v=(document.querySelector('#lk')||{}).value||'';d.close();return v.includes('#')?'#'+v.split('#')[1]:location.hash};
+F.onsubmit=async e=>{e.preventDefault();const email=I.value.trim();if(!email)return;
+ try{await fetch('https://playerstall-hq.vercel.app/api/designs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hash:hashNow(),price:(document.querySelector('#price')||{}).textContent||'',email})})}catch(x){}
+ F.hidden=true;P.querySelector('.ty').hidden=false;setTimeout(()=>P.hidden=true,4000)};
 P.querySelector('.x').onclick=()=>P.hidden=true})()</script><script>document.body.classList.add('lk3')</script><script id="fast9">(()=>{const d=new Set,go=h=>{if(!h||d.has(h))return;d.add(h);const l=document.createElement("link");l.rel="prefetch";l.href=h;document.head.append(l);fetch(h,{credentials:"same-origin"}).then(r=>r.text()).then(t=>{const m=t.match(/<img[^>]+src="([^"]+)"/);if(m&&!m[1].startsWith("data:")){const i=new Image();i.src=new URL(m[1],new URL(h,location.href)).href}}).catch(()=>{})},pick=e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||/\.(pdf|jpg|png|webp)$/.test(u.pathname))return;go(u.pathname)};addEventListener("touchstart",pick,{passive:true});addEventListener("mouseover",pick,{passive:true});addEventListener("focusin",pick)})()</script></body></html>
