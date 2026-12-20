@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { isPublished } from '../lib/published';
-import { programmaticStates, programmaticSports, woodVsMetalSports, levelMarketPages } from '../lib/programmatic-pages';
+import { programmaticStates, programmaticSports, indexedStateSportSlugs, woodVsMetalSports, levelMarketPages } from '../lib/programmatic-pages';
 
 // Static pages with priorities
 const staticPages = [
@@ -69,7 +69,7 @@ export const GET: APIRoute = async ({ site }) => {
 
 	// Programmatic state + sport pages
 	const programmaticStateSportUrls = programmaticStates.flatMap((state) =>
-		programmaticSports.map((sport) => `/${state.slug}-${sport.slug}-wood-lockers`)
+		programmaticSports.filter((sport) => indexedStateSportSlugs.includes(sport.slug)).map((sport) => `/${state.slug}-${sport.slug}-wood-lockers`)
 	);
 	const programmaticStateSportEntries = programmaticStateSportUrls.map((url) => `  <url>
     <loc>${baseUrl}${url}</loc>

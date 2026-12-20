@@ -25,6 +25,9 @@ export const programmaticStates: ProgrammaticState[] = [
   { slug: 'michigan', name: 'Michigan', region: 'Midwest' },
 ];
 
+/** State pages kept in Google (20 Dec 2026, Monika's yes). The other sports' state pages stay on the site but are noindex and left out of the sitemap, because they were near copies. */
+export const indexedStateSportSlugs = ['football', 'basketball', 'hockey'];
+
 export const programmaticSports: ProgrammaticSport[] = [
   {
     slug: 'football',

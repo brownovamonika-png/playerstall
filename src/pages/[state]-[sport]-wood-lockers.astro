@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { programmaticSports, programmaticStates } from '../lib/programmatic-pages';
+import { programmaticSports, programmaticStates, indexedStateSportSlugs } from '../lib/programmatic-pages';
 
 export async function getStaticPaths() {
   return programmaticStates.flatMap((state) =>
@@ -77,7 +77,7 @@ const faqSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} noindex={!indexedStateSportSlugs.includes(sport.slug)}>
   <Fragment slot="head">
     <link rel="stylesheet" href="/nl/prog.css" />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

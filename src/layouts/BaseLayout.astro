@@ -14,6 +14,8 @@ interface Props {
 	/** When true, sets og:type to "article" and outputs article:published_time if provided */
 	isArticle?: boolean;
 	articlePublishedTime?: string;
+	/** When true, tells Google not to index this page (links on it are still followed). */
+	noindex?: boolean;
 }
 
 const { 
@@ -25,6 +27,7 @@ const {
 	canonical = Astro.url.pathname === "/" ? "https://www.playerstall.com" : `https://www.playerstall.com${Astro.url.pathname}`,
 	isArticle = false,
 	articlePublishedTime,
+	noindex = false,
 } = Astro.props;
 
 // Card slide shows (shop + home): every photo of a product, keyed by its page link.
@@ -63,6 +66,7 @@ import NlFooter from '../components/NlFooter.astro';
 		<meta name="title" content={title} />
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
+		{noindex && <meta name="robots" content="noindex, follow" />}
 		
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content={isArticle ? "article" : "website"} />
