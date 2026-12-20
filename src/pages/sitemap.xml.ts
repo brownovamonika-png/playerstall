@@ -45,6 +45,7 @@ const staticPages = [
 	// Sport pages added Nov 2026
 	{ url: '/sport/wrestling', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/sport/volleyball', priority: '0.7', changefreq: 'monthly' },
+	{ url: '/sport/golf', priority: '0.7', changefreq: 'monthly' },
 ];
 
 export const GET: APIRoute = async ({ site }) => {
