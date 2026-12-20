@@ -34,7 +34,6 @@ const staticPages = [
 	{ url: '/warranty', priority: '0.6', changefreq: 'yearly' },
 	{ url: '/privacy', priority: '0.3', changefreq: 'yearly' },
 	{ url: '/installation-guide', priority: '0.7', changefreq: 'monthly' },
-	{ url: '/sports', priority: '0.7', changefreq: 'monthly' },
 	// Product pages that were missing
 	{ url: '/product-model-b', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/product-corner-locker', priority: '0.7', changefreq: 'monthly' },
