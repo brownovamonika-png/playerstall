@@ -16,11 +16,18 @@
     var id = crypto.randomUUID(), seen = 0, from = document.visibilityState === 'visible' ? now : 0, url = 'https://playerstall-hq.vercel.app/api/visit'
     var send = function (o) { o.id = id; navigator.sendBeacon(url, JSON.stringify(o)) }
     var secs = function () { return Math.round((seen + (from ? Date.now() - from : 0)) / 1000) }
-    var tell = function (form) { L.setItem('ps_last', Date.now()); send({ update: 1, secs: secs(), form: form ? 1 : 0 }) }
+    var sent = ''
+    var tell = function (form, leaving) {
+      L.setItem('ps_last', Date.now())
+      var o = { update: 1, secs: secs(), form: form ? 1 : 0 }
+      // on the designer: the locker they made, even when they do not save it
+      if (leaving && window.psShot && /model=/.test(location.hash) && location.hash !== sent) { sent = location.hash; o.design = sent; o.picture = window.psShot() }
+      send(o)
+    }
     send({ vid: vid, visit: visit, path: location.pathname, ref: ref, campaign: camp, me: L.getItem('ps_me') ? 1 : 0, auto: navigator.webdriver ? 1 : 0 })
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') from = Date.now()
-      else if (from) { seen += Date.now() - from; from = 0; tell() }
+      else if (from) { seen += Date.now() - from; from = 0; tell(false, true) }
     })
     addEventListener('pagehide', function () { tell() })
     setInterval(function () { if (from) tell() }, 20000)
