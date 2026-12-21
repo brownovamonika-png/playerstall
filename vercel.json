@@ -417,6 +417,36 @@
       "source": "/sports",
       "destination": "/#sports",
       "permanent": true
+    },
+    {
+      "source": "/ig",
+      "destination": "/?utm_source=instagram&utm_medium=bio",
+      "permanent": false
+    },
+    {
+      "source": "/fb",
+      "destination": "/?utm_source=facebook&utm_medium=bio",
+      "permanent": false
+    },
+    {
+      "source": "/tt",
+      "destination": "/?utm_source=tiktok&utm_medium=bio",
+      "permanent": false
+    },
+    {
+      "source": "/x",
+      "destination": "/?utm_source=x&utm_medium=bio",
+      "permanent": false
+    },
+    {
+      "source": "/li",
+      "destination": "/?utm_source=linkedin&utm_medium=bio",
+      "permanent": false
+    },
+    {
+      "source": "/g",
+      "destination": "/?utm_source=google_profile&utm_medium=bio",
+      "permanent": false
     }
   ],
   "headers": [

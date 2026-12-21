@@ -13,12 +13,43 @@
     var ref = ''
     try { var h = document.referrer && new URL(document.referrer); if (h) ref = h.protocol === 'android-app:' ? h.host : h.hostname } catch (e) {}
     var camp = q.get('utm_source') ? [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' ') : q.get('gclid') ? 'gclid' : q.get('fbclid') ? 'fbclid' : ''
+    // how they found us the first time, kept in their browser and added to any form they send
+    if (!L.getItem('ps_first')) L.setItem('ps_first', JSON.stringify({ ref: ref, camp: camp, path: location.pathname, at: new Date().toISOString().slice(0, 10) }))
+    var found = function (ref, c) {
+      var h = (ref || '').toLowerCase(); c = (c || '').toLowerCase()
+      if (c.indexOf('gclid') === 0) return 'Google ad'
+      if (c.indexOf('fbclid') === 0 || /facebook|fb\.com/.test(h + c)) return 'Facebook'
+      var m = (h + ' ' + c).match(/instagram|tiktok|linkedin|youtube|chatgpt|perplexity|claude|gemini|copilot/)
+      if (m) return m[0]
+      if (/(^|\.)t\.co$|twitter|(^|\.)x\.com$/.test(h) || c.indexOf('x ') === 0) return 'X'
+      if (/mail|outlook/.test(h) || /email/.test(c)) return 'Email'
+      if (/google/.test(h)) return 'Google search'
+      if (/bing|yahoo|duckduckgo/.test(h)) return 'Other search'
+      if (c) return 'Link tagged ' + c
+      return h && !/playerstall\.com$/.test(h) ? h : 'Typed the address or not known'
+    }
+    var keep = function () { if (/design-your-locker/.test(location.pathname) && /model=/.test(location.hash)) L.setItem('ps_design', location.hash) }
+    var tag = function (f) {
+      if (!f.querySelector || !f.querySelector('[name=email]') || /comment/.test(f.className)) return false
+      keep()
+      var a = JSON.parse(L.getItem('ps_first') || '{}'), d = L.getItem('ps_design')
+      var add = function (k, v) {
+        var i = f.querySelector('input[name=' + k + ']')
+        if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = k; f.appendChild(i) }
+        i.value = v
+      }
+      add('came_from', found(a.ref, a.camp) + (a.path ? ', first page ' + a.path : '') + (a.at ? ' on ' + a.at : '') + ', visit ' + visit)
+      add('visitor_id', vid)
+      if (d) add('locker_designed', 'www.playerstall.com/design-your-locker' + d) // no https: HQ reads that as a planner estimate
+      return true
+    }
     var id = crypto.randomUUID(), seen = 0, from = document.visibilityState === 'visible' ? now : 0, url = 'https://playerstall-hq.vercel.app/api/visit'
     var send = function (o) { o.id = id; navigator.sendBeacon(url, JSON.stringify(o)) }
     var secs = function () { return Math.round((seen + (from ? Date.now() - from : 0)) / 1000) }
     var sent = ''
     var tell = function (form, leaving) {
       L.setItem('ps_last', Date.now())
+      keep()
       var o = { update: 1, secs: secs(), form: form ? 1 : 0 }
       // on the designer: the locker they made, even when they do not save it
       if (leaving && window.psShot && /model=/.test(location.hash) && location.hash !== sent) { sent = location.hash; o.design = sent; o.picture = window.psShot() }
@@ -31,6 +62,6 @@
     })
     addEventListener('pagehide', function () { tell() })
     setInterval(function () { if (from) tell() }, 20000)
-    document.addEventListener('submit', function () { tell(true) }, true)
+    document.addEventListener('submit', function (e) { if (tag(e.target)) tell(true) }, true)
   } catch (e) {}
 })()
