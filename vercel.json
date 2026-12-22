@@ -550,7 +550,7 @@
       ]
     },
     {
-      "source": "/nl/a/(.*)",
+      "source": "/nl/a/([0-9a-f]{16})\\.(mp4|webp|jpg|png|svg|woff2)",
       "headers": [
         {
           "key": "Cache-Control",
