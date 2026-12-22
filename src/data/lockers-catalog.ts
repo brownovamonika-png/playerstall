@@ -257,13 +257,13 @@ const ENTRIES_RAW: LockerCatalogEntry[] = [
 		schemaName: 'Varsity Wood Locker',
 		slugPath: '/product-varsity-locker',
 		description:
-			'Varsity wood locker: 3/4" solid wood premium finish, 76" H x 19" D, widths 18"–32". Full color options. Custom-built in three months. 5 year warranty.',
+			'Varsity wood locker: 3/4" birch plywood premium finish, 76" H x 19" D, widths 18"–32". Full color options. Custom-built in three months. 5 year warranty.',
 		priceSort: 499,
 		listPriceUsd: 499,
 		aggregateLowUsd: 499,
 		aggregateHighUsd: 579,
 		uiInfo:
-			'Essential line. 3/4" solid wood premium finish. Great for varsity and competitive programs.',
+			'Essential line. 3/4" birch plywood premium finish. Great for varsity and competitive programs.',
 		dimensions: '24" W × 76" H × 19" D',
 		dimensionsNote: 'Widths 18"–32"; optional 4" base',
 		listingImage: '/images/essential/varsity-birch-01.jpg',
@@ -280,13 +280,13 @@ const ENTRIES_RAW: LockerCatalogEntry[] = [
 		schemaName: 'Semi Pro Wood Locker',
 		slugPath: '/product-semi-pro-locker',
 		description:
-			'Semi Pro wood locker: 3/4" solid wood, 76" H x 19" D, widths 18"–32". Full color options. Custom-built in three months. 5 year warranty.',
+			'Semi Pro wood locker: 3/4" birch plywood, 76" H x 19" D, widths 18"–32". Full color options. Custom-built in three months. 5 year warranty.',
 		priceSort: 399,
 		listPriceUsd: 399,
 		aggregateLowUsd: 399,
 		aggregateHighUsd: 479,
 		uiInfo:
-			'Essential line. 3/4" solid wood, 19" depth only. Durable and ideal for schools and rec teams.',
+			'Essential line. 3/4" birch plywood, 19" depth only. Durable and ideal for schools and rec teams.',
 		dimensions: '24" W × 76" H × 19" D',
 		dimensionsNote: 'Widths 18"–32"',
 		listingImage: '/images/essential/semi-pro-birch-01.jpg',
