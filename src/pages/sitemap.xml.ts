@@ -33,6 +33,7 @@ const staticPages = [
 	{ url: '/sport/lacrosse', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/how-it-works', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/warranty', priority: '0.6', changefreq: 'yearly' },
+	{ url: '/room-planner', priority: '0.8', changefreq: 'monthly' },
 	{ url: '/privacy', priority: '0.3', changefreq: 'yearly' },
 	{ url: '/installation-guide', priority: '0.7', changefreq: 'monthly' },
 	// Product pages that were missing

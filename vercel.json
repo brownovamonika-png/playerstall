@@ -315,18 +315,8 @@
       "permanent": true
     },
     {
-      "source": "/room-planner",
-      "destination": "https://www.playerstall.com/design-your-locker",
-      "permanent": true
-    },
-    {
-      "source": "/room-planner/",
-      "destination": "https://www.playerstall.com/design-your-locker",
-      "permanent": true
-    },
-    {
-      "source": "/room-planner/:path*",
-      "destination": "https://www.playerstall.com/design-your-locker",
+      "source": "/room-planner/:path+",
+      "destination": "https://www.playerstall.com/room-planner",
       "permanent": true
     },
     {
