@@ -17,7 +17,7 @@ if (!demoMode) {
 	<div class="calc-intro card">
 		<p class="calc-intro-text">
  <strong>Internal calculator</strong>, model your <strong>supplier cost</strong> (all-in or by components), add <strong>your container</strong> freight / packing / extras split across lockers, and compare to <strong>list revenue (CAD)</strong> from the same rules as
- <code>price-sheet-cad.html</code> (Premium Models X/Z/S/L and Essential Semi Pro, Varsity, Pro Locker, Stadium Locker, same width USD tiers as the shop product pages). Use <strong>All-in per locker</strong> when the factory quotes one price per locker; use <strong>Build from components</strong> when they quote plywood, build, packing, etc. separately.
+ <code>price-sheet-cad.html</code> (Premium Models X/Z/S/L and Essential Semi Pro, Varsity, Stadium Locker, same width USD tiers as the shop product pages). Use <strong>All-in per locker</strong> when the factory quotes one price per locker; use <strong>Build from components</strong> when they quote plywood, build, packing, etc. separately.
 		</p>
 		<p class="calc-intro-actions">
 			<a class="btn btn-secondary" href="/price-sheet-cad.html" target="_blank" rel="noopener noreferrer">Open reference CAD sheet</a>
@@ -36,7 +36,6 @@ if (!demoMode) {
 					<option value="Model L">Model L (Premium)</option>
 					<option value="Semi Pro">Semi Pro (Essential)</option>
 					<option value="Varsity">Varsity (Essential)</option>
-					<option value="Pro Locker">Pro Locker (Essential)</option>
 					<option value="Stadium Locker">Stadium Locker (Essential)</option>
 				</select>
 			</div>
@@ -387,10 +386,9 @@ if (!demoMode) {
 			{ name: 'Model X', prices: { 18: 649, 20: 649, 22: 649, 24: 649, 26: 699, 28: 699, 30: 749, 32: 749 } },
 			{ name: 'Model Z', prices: { 18: 649, 20: 649, 22: 649, 24: 649, 26: 699, 28: 699, 30: 749, 32: 749 } },
 			{ name: 'Model S', prices: { 18: 649, 20: 649, 22: 649, 24: 649, 26: 699, 28: 699, 30: 749, 32: 749 } },
-			{ name: 'Model L', prices: { 18: 599, 20: 599, 22: 599, 24: 599, 26: 629, 28: 629, 30: 649, 32: 649 } },
+			{ name: 'Model L', prices: { 18: 649, 20: 649, 22: 649, 24: 649, 26: 699, 28: 699, 30: 749, 32: 749 } },
 			{ name: 'Semi Pro', prices: { 18: 399, 20: 399, 22: 399, 24: 399, 26: 449, 28: 449, 30: 479, 32: 479 } },
 			{ name: 'Varsity', prices: { 18: 499, 20: 499, 22: 499, 24: 499, 26: 549, 28: 549, 30: 579, 32: 579 } },
-			{ name: 'Pro Locker', prices: { 18: 599, 20: 599, 22: 599, 24: 599, 26: 629, 28: 629, 30: 649, 32: 649 } },
 			{ name: 'Stadium Locker', prices: { 18: 599, 20: 599, 22: 599, 24: 599, 26: 629, 28: 629, 30: 649, 32: 649 } },
 		];
 		const STANDARD_CAD = { vn: 35, digital: 30, cushion: 23.16, hooks: 3 };
@@ -422,7 +420,7 @@ if (!demoMode) {
 			return MODELS.find((m) => m.name === sel?.value) || MODELS[0];
 		}
 
-		const ESSENTIAL_NAMES = new Set(['Semi Pro', 'Varsity', 'Pro Locker', 'Stadium Locker']);
+		const ESSENTIAL_NAMES = new Set(['Semi Pro', 'Varsity', 'Stadium Locker']);
 
 		function syncDepthFromModel() {
 			const m = getModel();
