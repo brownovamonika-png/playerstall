@@ -10,12 +10,7 @@ Disallow: /checkout
 Disallow: /admin/
 Disallow: /api/
 
-# Internal working pages — spec sheets, colour charts and preview templates.
-# These sit in public/ so they are reachable by URL, but they are not marketing
-# pages and must not be indexed. Each also carries a noindex meta tag.
-# Filenames are deliberately NOT listed here: robots.txt is publicly readable,
-# so naming a file advertises it. The pattern below covers them all.
-Disallow: /*.html$
+# Internal working pages (spec sheets, colour charts, previews) carry a noindex tag.
 
 # Allow specific CSS, JS, and images for crawlers
 Allow: /images/
