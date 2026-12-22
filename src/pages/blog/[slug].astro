@@ -168,7 +168,7 @@ const more = relatedEntries.map((r) => ({ ...r, ...pic(r.slug, order.indexOf(r.s
       <div class={'pt-pic' + (me.ph ? ' ph' : '')}><img src={me.src} alt={me.alt} width="900" height="760" loading="eager" fetchpriority="high" /></div>
     </section>
     <section class="pt-b"><article class="pt-c"><Content components={{ img: BlogImage }} /></article>
-      {post.tags?.length ? <div class="pt-tags">{post.tags.map((tag) => <a href={`/tags/${slugify(tag)}`}>{tag.replace(/-/g, ' ')}</a>)}</div> : null}
+      {post.tags?.length ? <div class="pt-tags">{post.tags.slice(0, 5).map((tag) => <a href={['football','hockey','basketball','baseball','soccer','lacrosse','volleyball','wrestling','golf'].includes(slugify(tag)) ? `/sport/${slugify(tag)}` : `/tags/${slugify(tag)}`}>{tag.replace(/-/g, ' ')}</a>)}</div> : null}
     </section>
     {post.faqs?.length ? (
       <section class="pt-f"><h2>Questions</h2>

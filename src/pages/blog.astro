@@ -16,9 +16,9 @@ const TOPICS = ['Buying guides', 'Room design', 'By sport', 'Schools', 'Wood vs 
 <BaseLayout title="Locker Room Blog: Guides for Coaches | PlayerStall" description="Guides for coaches and athletic directors: wood locker prices, room design, every sport, care and buying tips from PlayerStall.">
 <Fragment slot="head"><link rel="stylesheet" href="/nl/blog.css" /></Fragment>
 <main class="bl9">
-<section class="b-h"><i aria-hidden="true">BLOG</i>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Locker room guides</h1><section class="b-h"><i aria-hidden="true">BLOG</i>
 <a class="b-lead" href={lead.url}><span class={'b-li' + (lead.ph ? ' ph' : '')}><img src={lead.src} alt={lead.alt} width="900" height="760" /></span>
-<span class="b-lt"><small>Newest · {lead.t}</small><h1>{lead.title}</h1><p>{lead.date} · {lead.read}</p><b>Read it</b></span></a></section>
+<span class="b-lt"><small>Newest · {lead.t}</small><h2>{lead.title}</h2><p>{lead.date} · {lead.read}</p><b>Read it</b></span></a></section>
 <section class="b-l"><div class="b-hd"><h2>The locker<br />room blog</h2><p>{posts.length} guides for coaches, athletic directors and anyone building a locker room.</p></div>
 <div class="b-tp" role="group" aria-label="Topics"><button type="button" class="on" data-t="">All</button>{TOPICS.map((t) => <button type="button" data-t={t}>{t}</button>)}</div>
 <ul class="b-g">{rest.map((p, i) => <li data-t={p.t} hidden={i >= 12}><a href={p.url}><span class={'b-im' + (p.ph ? ' ph' : '')}><img src={p.src} alt={p.alt} loading="lazy" width="800" height="600" /></span><small>{p.t}</small><h3>{p.title}</h3><p>{p.date} · {p.read}</p></a></li>)}</ul>

@@ -17,11 +17,6 @@ Disallow: /api/
 # so naming a file advertises it. The pattern below covers them all.
 Disallow: /*.html$
 
-# Disallow search and filter parameters
-Disallow: /*?*utm_*
-Disallow: /*?*ref=
-Disallow: /*?*fbclid=
-
 # Allow specific CSS, JS, and images for crawlers
 Allow: /images/
 Allow: /*.css$

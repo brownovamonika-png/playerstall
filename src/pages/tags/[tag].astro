@@ -58,7 +58,7 @@ const _order = (await getCollection('blog', isPublished)).sort((a, b) => new Dat
 const _pic = (url) => { const slug = url.split('/').pop(); const k = POOLS.keep[slug]; if (k) return { src: k[0], alt: k[1], ph: true }; const i = Math.max(0, _order.indexOf(slug)) % POOLS.pool.length; return { src: POOLS.pool[i][0], alt: POOLS.pool[i][1], ph: false }; };
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} noindex={true}>
   <Fragment slot="head"><link rel="stylesheet" href="/nl/blog.css" /></Fragment>
   <main class="bl9">
     <section class="pt-h tg9"><i aria-hidden="true">BLOG</i><div style="position:relative;z-index:1"><a class="bk" href="/blog">All posts</a><br /><small>Tag</small><h1>{displayName.replace(/-/g, ' ')}</h1><p>{posts.length} {posts.length === 1 ? 'guide' : 'guides'}</p></div></section>

@@ -1,25 +1,26 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/shop",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
       "source": "/shop/",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
       "source": "/products",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
       "source": "/products/",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
@@ -64,12 +65,12 @@
     },
     {
       "source": "/mudroom-lockers",
-      "destination": "/#lockers",
+      "destination": "/blog/sports-lockers-keep-garage-organized",
       "permanent": true
     },
     {
       "source": "/mudroom-lockers/",
-      "destination": "/#lockers",
+      "destination": "/blog/sports-lockers-keep-garage-organized",
       "permanent": true
     },
     {
@@ -124,7 +125,7 @@
     },
     {
       "source": "/sports_locker.html",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
@@ -134,12 +135,12 @@
     },
     {
       "source": "/other.html",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
       "source": "/custom.html",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
@@ -149,12 +150,12 @@
     },
     {
       "source": "/wall_locker.html",
-      "destination": "/#lockers",
+      "destination": "/sport/hockey",
       "permanent": true
     },
     {
       "source": "/full.html",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
@@ -194,7 +195,7 @@
     },
     {
       "source": "/pro.html",
-      "destination": "https://www.playerstall.com/product-pro-locker",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
@@ -214,7 +215,7 @@
     },
     {
       "source": "/services",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
@@ -355,7 +356,7 @@
     },
     {
       "source": "/pdf/essential-locker-spec/",
-      "destination": "/#lockers",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
@@ -415,7 +416,7 @@
     },
     {
       "source": "/sports",
-      "destination": "/#sports",
+      "destination": "/custom-athletic-lockers",
       "permanent": true
     },
     {
@@ -447,6 +448,66 @@
       "source": "/g",
       "destination": "/?utm_source=google_profile&utm_medium=bio",
       "permanent": false
+    },
+    {
+      "source": "/services/",
+      "destination": "/custom-athletic-lockers",
+      "permanent": true
+    },
+    {
+      "source": "/sports/",
+      "destination": "/custom-athletic-lockers",
+      "permanent": true
+    },
+    {
+      "source": "/product-pro-locker",
+      "destination": "/custom-athletic-lockers",
+      "permanent": true
+    },
+    {
+      "source": "/product-pro-locker/",
+      "destination": "/custom-athletic-lockers",
+      "permanent": true
+    },
+    {
+      "source": "/product-model-x",
+      "destination": "/product-legendary-locker",
+      "permanent": true
+    },
+    {
+      "source": "/product-model-x/",
+      "destination": "/product-legendary-locker",
+      "permanent": true
+    },
+    {
+      "source": "/product-model-z",
+      "destination": "/product-elite-locker",
+      "permanent": true
+    },
+    {
+      "source": "/product-model-z/",
+      "destination": "/product-elite-locker",
+      "permanent": true
+    },
+    {
+      "source": "/sport",
+      "destination": "/custom-athletic-lockers",
+      "permanent": true
+    },
+    {
+      "source": "/sport/",
+      "destination": "/custom-athletic-lockers",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hockey-wood-lockers-complete-guide",
+      "destination": "/sport/hockey",
+      "permanent": true
+    },
+    {
+      "source": "/blog/wood-vs-metal-sports-lockers-comparison",
+      "destination": "/blog/wood-vs-metal-sports-lockers-complete-2025-comparison-guide",
+      "permanent": true
     }
   ],
   "headers": [

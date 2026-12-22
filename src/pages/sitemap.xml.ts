@@ -56,17 +56,6 @@ export const GET: APIRoute = async ({ site }) => {
 	// Get all blog posts from content collection
 	const blogPosts = await getCollection('blog', isPublished);
 	
-	// Get comprehensive Astro blog posts from pages/blog
-	const comprehensiveBlogPosts = [
-		'hockey-lockers-complete-guide-to-custom-athletic-storage-solutions',
-		'football-lockers-complete-guide-to-custom-athletic-storage-solutions',
-		'football-locker-room-design-guide',
-		'college-sports-lockers-buyer-guide',
-		'basketball-lockers-complete-guide-to-custom-athletic-storage-solutions',
-		'complete-guide-custom-sports-lockers',
-		'college-athletic-locker-guide'
-	];
-
 	// Programmatic state + sport pages
 	const programmaticStateSportUrls = programmaticStates.flatMap((state) =>
 		programmaticSports.filter((sport) => indexedStateSportSlugs.includes(sport.slug)).map((sport) => `/${state.slug}-${sport.slug}-wood-lockers`)
@@ -110,12 +99,6 @@ ${levelMarketEntries}
 ${blogPosts.map(post => `  <url>
     <loc>${baseUrl}/blog/${post.slug}</loc>
     <lastmod>${post.data.datePublished || new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>`).join('\n')}
-${comprehensiveBlogPosts.map(slug => `  <url>
-    <loc>${baseUrl}/blog/${slug}</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>`).join('\n')}
