@@ -25,6 +25,7 @@ const staticPages = [
 	{ url: '/product-wood-locker-bench', priority: '0.7', changefreq: 'monthly' },
 	// Sport-specific pages (future)
 	{ url: '/custom-athletic-lockers', priority: '0.8', changefreq: 'monthly' },
+	{ url: '/wood-athletic-lockers', priority: '0.9', changefreq: 'monthly' },
 	{ url: '/sport/football', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/sport/hockey', priority: '0.7', changefreq: 'monthly' },
 	{ url: '/sport/basketball', priority: '0.7', changefreq: 'monthly' },
