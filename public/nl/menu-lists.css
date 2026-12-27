@@ -1,0 +1,9 @@
+/* Lists behind "Lockers" and "Sports" in the menu (Curt's item 6). The six stripes stay as they are. */
+.msub{position:absolute;inset:0;z-index:6;background:#0d0d0d;color:#fff;overflow-y:auto;padding:120px 6vw 60px;box-sizing:border-box}
+.msub[hidden]{display:none}
+.msub button{display:inline-block;margin:0 0 26px;padding:12px 0;border:0;background:none;color:#fe5900;cursor:pointer;font:600 15px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.msub div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 4vw;max-width:1100px}
+.mnav .msub a{display:block;padding:12px 0;color:#fff;font:600 clamp(23px,2.6vw,36px)/1.15 Oswald,sans-serif;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #2a2a2a}
+.mnav .msub a:hover{color:#fe5900}
+.mnav .msub a:focus-visible,.msub button:focus-visible{outline:2px solid #fe5900;outline-offset:4px}
+@media(max-width:800px){.msub{padding:92px 26px 50px}.msub div{grid-template-columns:1fr 1fr;gap:0 22px}.mnav .msub a{font-size:20px;padding:13px 0}.msub button{margin-bottom:10px}}
