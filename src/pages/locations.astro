@@ -19,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			</div>
 		</div>
 		<div class="hero-image">
-			<img src="https://playerstall.b-cdn.net/images/h3-rev-img-2.png" alt="PlayerStall custom wood locker rooms" />
+			<img src="/nl/img/rooms/brayden-1.webp" alt="Iowa Western wrestling locker room with dark brown wood lockers" />
 		</div>
 	</section>
 
@@ -273,8 +273,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	}
 
 	.hero-image img {
-		max-width: 810px;
-		height: auto;
+		display: block;
+		width: min(810px, 48vw);
+		height: 800px;
+		object-fit: cover;
+		object-position: center 70%;
+	}
+	@media (min-width: 1025px) {
+		.hero-content { max-width: min(600px, 39vw); }
 	}
 
 	/* Facility Section */
