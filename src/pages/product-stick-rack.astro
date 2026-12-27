@@ -26,12 +26,21 @@ const stickRackSlides = [
 	},
 ];
 
+// About 2 inches of length per stick, one row (Curt, 26 Dec 2026).
+const stickRackSizes = [
+	{ inches: 36, mm: '914', sticks: 18, price: 279 },
+	{ inches: 48, mm: '1,219', sticks: 24, price: 299 },
+	{ inches: 60, mm: '1,524', sticks: 30, price: 319 },
+	{ inches: 72, mm: '1,829', sticks: 36, price: 349 },
+];
+
 const stickRackSpecs = [
 	{ label: 'Purpose', value: 'Dedicated hockey / lacrosse / baseball stick storage' },
 	{ label: 'Construction', value: 'Birch plywood frame with black powder-coated hardware' },
-	{ label: 'Mounting', value: 'Wall-mounted or integrated into locker bay' },
+	{ label: 'Mounting', value: 'Stands on its own on the floor. Can be fixed to the wall.' },
+	{ label: 'Depth and height', value: 'About 16" (406 mm) deep and 60" (1,524 mm) high' },
 	{ label: 'Finish', value: 'Any locker color: Walnut, Rift Oak, UV Coated Birch or solid colors' },
-	{ label: 'Length', value: '36", 48", 60" or 72", other sizes available on request' },
+	{ label: 'Length', value: '36", 48", 60" or 72" (914, 1,219, 1,524 or 1,829 mm), other sizes available on request' },
 	{ label: 'Lead time', value: 'Custom build, about 10 to 12 weeks' },
 	{ label: 'Warranty', value: '5 year warranty' },
 ];
@@ -39,7 +48,7 @@ const stickRackSpecs = [
 
 <BaseLayout
 	title='Hockey Stick Rack for Team Rooms, from $279 | PlayerStall'
-	description='Dedicated wood stick rack for hockey, lacrosse and baseball, keeps sticks organized, off the floor, and easy to grab. Starting at $299. Custom built, 5 year warranty. Available in any locker color.'
+	description='Hockey stick rack in 36 to 72 inch lengths, from $279. Keeps sticks upright and off the floor. Any locker color. Ships across the USA and Canada.'
 >
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify({
@@ -48,17 +57,17 @@ const stickRackSpecs = [
 				{
 					"@type": "Product",
 					"name": "Stick Rack",
- "description": "Dedicated wood stick rack for hockey, lacrosse and baseball, keeps sticks organized, off the floor, and easy to grab. Custom built, 5 year warranty. Available in any locker color. Sizes: 36\", 48\", 60\", or 72\".",
-					"url": "https://www.playerstall.com/product-stick-rack/",
+ "description": "Hockey stick rack in 36 to 72 inch lengths, from $279. Keeps sticks upright and off the floor. Any locker color. Ships across the USA and Canada.",
+					"url": "https://www.playerstall.com/product-stick-rack",
 					"image": "https://www.playerstall.com/images/essential/stick-rack-walnut-01.jpg",
 					"brand": { "@type": "Brand", "name": "PlayerStall" },
 					"offers": {
 						"@type": "Offer",
-						"price": 299,
+						"price": 279,
 						"priceCurrency": "USD",
 						"availability": "https://schema.org/InStock",
 						"priceValidUntil": "2027-12-31",
-						"url": "https://www.playerstall.com/product-stick-rack/",
+						"url": "https://www.playerstall.com/product-stick-rack",
 						"hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": ["US", "CA"], "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/RestockingFees", "restockingFee": 25}
 					}
 				},
@@ -88,6 +97,7 @@ const stickRackSpecs = [
 				<span class="breadcrumbs-current">Stick Rack</span>
 			</div>
 			<h1 class="product-page-title">Hockey stick rack</h1>
+			<p class="sr-intro">A wood hockey stick rack for team rooms. It keeps sticks upright, off the floor and out of the walkway. Four lengths, from $279, in any of our locker colors. It works for lacrosse sticks and baseball bats too.</p>
 		</div>
 	</section>
 
@@ -209,7 +219,7 @@ const stickRackSpecs = [
 							<li>Keeps sticks vertical, off the floor, and out of the walkway</li>
 							<li>Works for hockey, lacrosse, and baseball stick storage</li>
 							<li>Available in any locker color</li>
-							<li>Wall-mounted or integrated directly into locker bays</li>
+							<li>Stands on its own on the floor. Can be fixed to the wall.</li>
 							<li>Available in 36", 48", 60" and 72" lengths</li>
 							<li>Black powder-coated hardware for a clean, pro look</li>
 							<li>Custom built alongside our wood lockers</li>
@@ -218,11 +228,34 @@ const stickRackSpecs = [
 						<ul class="product-options-list">
 							<li>Length: 36", 48", 60" or 72" (other sizes available on request)</li>
  <li>Color: any locker color: Walnut, Rift Oak, UV Coated Birch or solid colors</li>
-							<li>Mounting: wall-mounted or integrated into locker bay</li>
+							<li>Mounting: stands on its own on the floor, can be fixed to the wall</li>
 							<li>Pair with our wood lockers and benches for a complete locker room</li>
 						</ul>
 					</div>
 				</div>
+			</div>
+
+			<div class="product-info-section sr-sizes">
+				<h2 class="product-info-heading">Stick rack sizes and prices</h2>
+				<table class="sr-table">
+					<thead><tr><th scope="col">Length</th><th scope="col">Holds, in one row</th><th scope="col">Depth</th><th scope="col">Height</th><th scope="col">Price</th></tr></thead>
+					<tbody>
+						{stickRackSizes.map((s) => (
+							<tr><th scope="row">{s.inches} in<small>{s.mm} mm</small></th><td>about {s.sticks} sticks</td><td>about 16 in<small>406 mm</small></td><td>about 60 in<small>1,524 mm</small></td><td>${s.price}</td></tr>
+						))}
+					</tbody>
+				</table>
+				<h2 class="product-info-heading sr-qh">Questions and answers</h2>
+				<div class="sr-qa">
+					<div><h3>What sizes does the stick rack come in?</h3><p>36, 48, 60 and 72 inches (914, 1,219, 1,524 and 1,829 mm) long. All are about 16 inches (406 mm) deep and 60 inches (1,524 mm) high. Other sizes on request.</p></div>
+					<div><h3>How many sticks does it hold?</h3><p>About 18 in the 36 inch rack, 24 in the 48, 30 in the 60 and 36 in the 72. That allows 2 inches (51 mm) a stick, in one row.</p></div>
+					<div><h3>Does it need to be fixed to the wall?</h3><p>No. It stands on its own on the floor. You can fix it to the wall if you want to.</p></div>
+					<div><h3>How much is a hockey stick rack?</h3><p>From $279 for 36 inches to $349 for 72 inches, before shipping.</p></div>
+					<div><h3>What is it made of?</h3><p>Birch plywood, in any of our locker colors.</p></div>
+					<div><h3>Can it be used for lacrosse?</h3><p>Yes. It holds lacrosse sticks and baseball bats as well.</p></div>
+					<div><h3>How long does it take?</h3><p>About 10 to 12 weeks. We ship across the USA and Canada.</p></div>
+				</div>
+				<p class="sr-more">Finish the room with our <a href="/sport/hockey">hockey lockers</a>, <a href="/sport/lacrosse">lacrosse lockers</a> and a <a href="/product-wood-locker-bench">locker room bench</a>, or read our guide to <a href="/blog/hockey-stick-racks">hockey stick racks</a>.</p>
 			</div>
 
 			<LockerAccessories title="LOCKER ACCESSORIES" items={SHOP_ACCESSORIES_MODAL} useModal={true} />
@@ -291,6 +324,27 @@ const stickRackSpecs = [
 		padding: 0 20px;
 		text-align: left;
 		width: 100%;
+	}
+
+	.sr-intro { max-width: 640px; margin: 18px 0 0; color: #fff; font-size: 19px; line-height: 1.55; }
+	.sr-table { width: 100%; max-width: 1000px; border-collapse: collapse; font-size: 18px; line-height: 1.35; }
+	.sr-table th, .sr-table td { text-align: left; vertical-align: top; padding: 16px 16px 16px 0; border-bottom: 1px solid #e6e6e6; font-weight: 400; }
+	.sr-table thead th { font: 600 13px/1.2 'Oswald', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #767676; }
+	.sr-table tbody th { font: 600 21px/1.2 'Oswald', sans-serif; }
+	.sr-table small { display: block; margin-top: 3px; font: 400 14px/1.35 'Yantramanav', sans-serif; color: #767676; }
+	.sr-table td:last-child { font-weight: 500; }
+	.sr-qh { margin-top: 70px; }
+	.sr-qa { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 34px 48px; }
+	.sr-qa h3 { font: 600 20px/1.25 'Oswald', sans-serif; color: #0d0d0d; margin: 0 0 8px; }
+	.sr-qa p, .sr-more { font-size: 17px; line-height: 1.6; color: #5f5f5f; margin: 0; }
+	.sr-more { margin: 44px 0 60px; }
+	.sr-more a { color: #0d0d0d; text-decoration: underline; text-decoration-color: #fe5900; text-underline-offset: 4px; }
+	@media (max-width: 600px) {
+		.sr-table { font-size: 14px; }
+		.sr-table th, .sr-table td { padding: 12px 8px 12px 0; }
+		.sr-table tbody th { font-size: 17px; }
+		.sr-table thead th { font-size: 11px; letter-spacing: .04em; }
+		.sr-table small { font-size: 12px; }
 	}
 
 	.product-breadcrumbs {
