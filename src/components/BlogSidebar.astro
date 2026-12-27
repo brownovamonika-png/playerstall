@@ -1,4 +1,5 @@
 ---
+import { tagHref } from '../lib/slug';
 /**
  * BlogSidebar.astro, Right sidebar for blog pages.
  *
@@ -116,7 +117,7 @@ const { recentPosts = defaultRecentPosts } = Astro.props;
     <h3 class="widget-title">Tags</h3>
     <div class="tag-list">
       {tags.map(tag => (
-        <a href={`/tags/${tag.toLowerCase().replace(/\s+/g, '-')}`} class="tag">{tag}</a>
+        <a href={tagHref(tag)} class="tag">{tag}</a>
       ))}
     </div>
   </div>
