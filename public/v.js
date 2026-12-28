@@ -1,5 +1,6 @@
 // Our own visit counter, shown in PlayerStall HQ. No name, no email, no IP address kept: a random number in the browser,
 // where the visit came from, the page and how long it was in view.
+// On the designer also the locker they made and how far they got in the save box and estimate form, never what they typed.
 (function () {
   if (!/(^|\.)playerstall\.com$/.test(location.hostname)) return
   try {
@@ -28,7 +29,10 @@
       if (c) return 'Link tagged ' + c
       return h && !/playerstall\.com$/.test(h) ? h : 'Typed the address or not known'
     }
-    var keep = function () { if (/design-your-locker/.test(location.pathname) && /model=/.test(location.hash)) L.setItem('ps_design', location.hash) }
+    // the locker in the address. The page leaves the model out when it is the first one, Model S; empty = nothing changed
+    var made = function () { var h = location.hash; return !/design-your-locker/.test(location.pathname) || h.indexOf('=') < 0 ? '' : /[#&]model=/.test(h) ? h : '#model=s&' + h.slice(1) }
+    var did = '', step = function (k) { if (did.split('.').indexOf(k) < 0) did += (did ? '.' : '') + k }
+    var keep = function () { var h = made(); if (h) L.setItem('ps_design', h) }
     var tag = function (f) {
       if (!f.querySelector || !f.querySelector('[name=email]') || /comment/.test(f.className)) return false
       keep()
@@ -52,7 +56,9 @@
       keep()
       var o = { update: 1, secs: secs(), form: form ? 1 : 0 }
       // on the designer: the locker they made, even when they do not save it
-      if (leaving && window.psShot && /model=/.test(location.hash) && location.hash !== sent) { sent = location.hash; o.design = sent; o.picture = window.psShot() }
+      var h = made()
+      if (did) h = (h || '#model=s&top=cubby&front=plain&cushion=none&hooks=none&plate=none&logo=none') + '&did=' + did
+      if (leaving && window.psShot && h && h !== sent) { sent = h; o.design = h; o.picture = window.psShot() }
       send(o)
     }
     send({ vid: vid, visit: visit, path: location.pathname, ref: ref, campaign: camp, me: L.getItem('ps_me') ? 1 : 0, auto: navigator.webdriver ? 1 : 0 })
@@ -62,6 +68,19 @@
     })
     addEventListener('pagehide', function () { tell() })
     setInterval(function () { if (from) tell() }, 20000)
+    if (/design-your-locker/.test(location.pathname)) {
+      document.addEventListener('click', function (e) {
+        var on = function (q) { return e.target.closest && e.target.closest(q) }
+        if (on('#b-save')) step('save')
+        if (on('#b-quote,#svq')) step('est')
+        if (on('#qnext')) setTimeout(function () { var b = document.querySelector('#st2'); if (b && !b.hidden) step('est2') }, 300)
+      }, true)
+      document.addEventListener('input', function (e) {
+        if (!e.isTrusted || !e.target.closest) return
+        if (e.target.closest('#svf')) step('savetype')
+        if (e.target.closest('#qform')) step('esttype')
+      }, true)
+    }
     document.addEventListener('submit', function (e) { if (tag(e.target)) tell(true) }, true)
   } catch (e) {}
 })()
