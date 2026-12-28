@@ -177,7 +177,8 @@ export function generateLocalBusinessSchema() {
 			"https://www.facebook.com/profile.php?id=61595350106232",
 			"https://www.tiktok.com/@playerstall",
 			"https://x.com/playerstallsl",
-			"https://www.linkedin.com/company/playerstallsportslockers/"
+			"https://www.linkedin.com/company/playerstallsportslockers/",
+			"https://www.youtube.com/@playerstallsportslockers"
 		]
 	};
 }
