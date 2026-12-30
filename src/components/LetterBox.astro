@@ -1,0 +1,13 @@
+---
+// A letter a coach can copy (sponsorship letter guide, 30 Dec 2026).
+---
+<div class="lbx"><div class="lbx-t"><slot /></div><button type="button">Copy</button></div>
+<style is:global>
+.lbx{border:1px solid #e3e3e3;padding:34px 34px 28px;margin:0 0 34px}
+.lbx .lbx-t p{margin:0 0 16px;font-weight:400;color:#222}
+.lbx button{margin-top:10px;background:#0d0d0d;color:#fff;border:0;font:600 16px/1 Oswald;letter-spacing:.06em;text-transform:uppercase;padding:15px 26px;cursor:pointer}
+.lbx button:hover{background:#fe5900;color:#0d0d0d}
+.bl9 .pt-c table{table-layout:auto}
+@media(max-width:700px){.lbx{padding:24px 20px}.bl9 .pt-c th,.bl9 .pt-c td{padding-left:8px;padding-right:8px;letter-spacing:0}}
+</style>
+<script is:inline>window.lbx9||(window.lbx9=1,document.addEventListener('click',async e=>{const b=e.target.closest('.lbx button');if(!b)return;const x=b.previousElementSibling;try{await navigator.clipboard.writeText(x.innerText.trim());b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(x);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2500)}))</script>
